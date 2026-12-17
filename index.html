@@ -195,6 +195,39 @@ main{grid-template-columns:minmax(225px,.82fr) minmax(360px,1.34fr) minmax(270px
 @media(max-width:680px){#app{padding:8px;gap:8px}.topbar{clip-path:none}.core-stage{min-height:390px;order:0}.left-panel{order:1}.console{order:2;min-height:390px}.telemetry-panel{order:3;display:flex}.core-wrap{width:min(78%,320px)}.bottombar{order:4}.telemetry-readout{width:100%}.panel{padding:13px}}
 @media(prefers-reduced-motion:reduce){.core-orb,.ring,.core-halo{animation:none!important}}
 
+
+/* JARVIS 5.0 DISTINCTIVE TACTICAL HUD — new layout, not a recolour */
+#app{max-width:1920px;padding:14px 18px;gap:10px}
+body{background:radial-gradient(ellipse at 50% 42%,#092b50 0%,#04152b 42%,#010611 84%)}
+body:after{opacity:.55;background-image:linear-gradient(rgba(42,169,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(42,169,255,.055) 1px,transparent 1px);background-size:28px 28px}
+.topbar{min-height:62px;border-radius:2px;grid-template-columns:1fr auto 1fr;background:linear-gradient(90deg,rgba(2,13,29,.97),rgba(6,37,68,.9),rgba(2,13,29,.97));border:1px solid #1a6090;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.brand-name{font-size:25px;letter-spacing:10px;color:#c8f7ff;text-shadow:0 0 8px #19bfff,0 0 26px #087bff}.brand-sub{letter-spacing:3px;color:#67cfff}
+main{grid-template-columns:minmax(215px,.76fr) minmax(420px,1.6fr) minmax(280px,.92fr);grid-template-rows:minmax(610px,1fr) auto;gap:12px;min-height:0;align-items:stretch}
+.left-panel{grid-column:1;grid-row:1}
+.core-stage{grid-column:2;grid-row:1;min-height:610px;border:1px solid rgba(48,177,255,.5);border-radius:2px;clip-path:none;background:radial-gradient(ellipse at 50% 48%,rgba(0,135,255,.22),rgba(1,12,29,.72) 68%);box-shadow:inset 0 0 65px rgba(0,112,255,.12),0 0 26px rgba(0,119,255,.14)}
+.core-stage:before{inset:16px;width:auto;aspect-ratio:auto;border:1px solid rgba(68,190,255,.16);border-radius:0;background:linear-gradient(90deg,transparent 49.8%,rgba(64,183,255,.08) 50%,transparent 50.2%),linear-gradient(transparent 49.8%,rgba(64,183,255,.08) 50%,transparent 50.2%);filter:none}
+.core-stage:after{inset:9%;border-radius:0;border:1px solid rgba(67,194,255,.14)}
+.core-topline{position:absolute;top:27px;left:32px;right:32px;display:flex;justify-content:space-between;color:#5cbce9;font-size:9px;letter-spacing:2px}
+.core-readout{position:absolute;top:44%;display:grid;gap:7px;padding:12px;border-left:2px solid #2aaeff;background:linear-gradient(90deg,rgba(0,108,190,.15),transparent);min-width:125px}
+.core-readout-left{left:5%}.core-readout-right{right:5%;border-left:0;border-right:2px solid #2aaeff;text-align:right;background:linear-gradient(270deg,rgba(0,108,190,.15),transparent)}
+.core-readout b{font-size:9px;letter-spacing:2px;color:#75ccef}.core-readout strong{font-size:20px;font-weight:400;color:#d4faff;text-shadow:0 0 12px #168cff}.core-readout small{font-size:8px;letter-spacing:1px;color:#648eaf}
+.core-wrap{width:min(67%,430px);z-index:2}.core-orb{width:43%;border:1px solid #a4f5ff;background:radial-gradient(circle at 34% 25%,#fff 0%,#8ff5ff 4%,#22b8ff 16%,#075b9d 39%,#031c3b 72%,#010817 100%);box-shadow:0 0 34px #22cfff,0 0 120px rgba(0,134,255,.9),inset 0 0 30px rgba(157,244,255,.35)}
+.ring{border-color:rgba(65,196,255,.54);border-style:dashed}.ring-one{border-width:1px}.ring-two{border-width:2px;border-style:solid}.ring-three{border-width:1px}.ring-four{border-width:1px;border-style:dotted}
+.core-caption{bottom:5%;z-index:3}.core-caption strong{font-size:13px;letter-spacing:5px;color:#a6f2ff}.core-caption span{font-size:8px;letter-spacing:2px}
+.console{grid-column:3;grid-row:1;min-height:610px}
+.telemetry-panel{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.1fr;gap:10px;align-items:center}
+.telemetry-panel>.panel-heading{grid-column:1/-1;margin-bottom:0}.telemetry-readout{grid-column:1;grid-row:2}
+.telemetry-panel>.section-label:nth-of-type(1){grid-column:2;grid-row:2}.telemetry-panel .diag-row{grid-column:2}
+.telemetry-panel>.section-label:nth-of-type(2){grid-column:3;grid-row:2}.telemetry-panel .activity-feed{grid-column:3;grid-row:3/span 4}
+.telemetry-panel .voice-profile{grid-column:4;grid-row:2/span 4}.telemetry-panel .telemetry-note{grid-column:1/-1;margin-top:0}
+.voice-profile{display:grid;gap:8px;padding:12px;border:1px solid rgba(57,180,255,.24);background:rgba(0,94,170,.08)}
+.voice-profile label{font-size:9px;letter-spacing:2px;color:#7edcff}.voice-profile select{width:100%;padding:10px;background:#061b32;color:#bff4ff;border:1px solid #237fb4;border-radius:2px;font:inherit;font-size:11px}.voice-profile small{font-size:8px;color:#719bb9;line-height:1.5}
+.panel{border-radius:2px;border-color:rgba(48,158,224,.38);background:linear-gradient(145deg,rgba(5,24,47,.96),rgba(2,10,24,.96))}
+.control,.shortcut,.composer button,.memory-entry button,.start-btn{border-radius:1px;text-transform:uppercase;letter-spacing:1px}
+.bottombar{border-radius:2px}
+@media(max-width:1250px){main{grid-template-columns:minmax(200px,.8fr) minmax(340px,1.2fr);grid-template-rows:auto auto auto}.left-panel{grid-column:1;grid-row:1}.core-stage{grid-column:2;grid-row:1;min-height:540px}.console{grid-column:1/-1;grid-row:2;min-height:390px}.telemetry-panel{grid-column:1/-1;grid-row:3}}
+@media(max-width:700px){#app{padding:8px}main{display:flex;flex-direction:column}.topbar{clip-path:none}.core-stage{order:0;min-height:420px}.core-topline{left:12px;right:12px;font-size:7px}.core-readout{top:auto;bottom:18%;min-width:0;padding:6px}.core-readout-left{left:3%}.core-readout-right{right:3%}.core-readout strong{font-size:14px}.core-wrap{width:78%}.left-panel{order:1}.console{order:2;min-height:390px}.telemetry-panel{order:3;display:flex}.voice-profile{width:100%}.bottombar{order:4}}
+
 </style>
 </head>
 <body>
@@ -247,13 +280,13 @@ main{grid-template-columns:minmax(225px,.82fr) minmax(360px,1.34fr) minmax(270px
    </section>
   </section>
 
-  <section class="core-stage" id="coreStage" aria-label="Animated JARVIS AI core">
-   <div class="core-wrap">
+  <section class="core-stage" id="coreStage" aria-label="JARVIS 5.0 holographic command core">
+   <div class="core-topline"><span>ARC REACTOR // INTERFACE 05</span><span>SECURE LOCAL SESSION</span></div><div class="core-readout core-readout-left"><b>POWER CELL</b><strong>98.7%</strong><small>STABLE OUTPUT</small></div><div class="core-readout core-readout-right"><b>NEURAL LINK</b><strong>ACTIVE</strong><small>VOICE CHANNEL READY</small></div><div class="core-wrap">
     <div class="core-halo"></div>
     <div class="ring ring-four"></div><div class="ring ring-three"></div><div class="ring ring-two"></div><div class="ring ring-one"></div>
-    <div class="core-orb"><div class="core-text"><strong>JARVIS</strong><span>AI CORE · 5.0</span></div></div>
+    <div class="core-orb"><div class="core-text"><strong>JARVIS</strong><span>ARC CORE · 5.0</span></div></div>
    </div>
-   <div class="core-caption"><strong id="coreState">SYSTEM STANDBY</strong><span>NEURAL INTERFACE · HOLOGRAPHIC DISPLAY</span></div>
+   <div class="core-caption"><strong id="coreState">SYSTEM STANDBY</strong><span>TACTICAL COMMAND INTERFACE · LIVE HUD</span></div>
   </section>
 
   <section class="panel console">
@@ -278,7 +311,9 @@ main{grid-template-columns:minmax(225px,.82fr) minmax(360px,1.34fr) minmax(270px
    <div class="diag-row"><span>AI CONNECTION</span><b class="diag-warn">OFFLINE</b></div>
    <div class="section-label">MISSION ACTIVITY</div>
    <div class="activity-feed"><div><i></i><span>Interface loaded</span><time>NOW</time></div><div><i></i><span>Local systems ready</span><time>NOW</time></div><div><i></i><span>Awaiting user command</span><time>—</time></div></div>
-   <div class="telemetry-note">AI brain and cross-device cloud sync are not connected yet.</div>
+   
+   <div class="voice-profile"><label for="voiceProfile">◈ VOICE PROFILE</label><select id="voiceProfile" aria-label="Choose JARVIS voice"><option value="auto">JARVIS · Auto male-style</option></select><small id="voiceProfileStatus">Choose a voice available in this browser</small></div>
+<div class="telemetry-note">AI brain and cross-device cloud sync are not connected yet.</div>
   </aside>
 </main>
 
@@ -348,6 +383,18 @@ function setMicState(active,label){
  $("micStatus").textContent=active?"LISTENING":"STANDBY";
  $("micStatus").classList.toggle("warn",!active);
 }
+
+function populateVoiceProfiles(){
+ const select=document.getElementById("voiceProfile");
+ if(!select||!("speechSynthesis" in window))return;
+ const voices=window.speechSynthesis.getVoices();
+ const current=select.value;
+ select.innerHTML='<option value="auto">JARVIS · Auto male-style</option>';
+ voices.filter(v=>/^en/i.test(v.lang)).forEach(v=>{const option=document.createElement("option");option.value=v.name;option.textContent=v.name+" · "+v.lang;select.appendChild(option);});
+ if([...select.options].some(o=>o.value===current))select.value=current;
+ const status=document.getElementById("voiceProfileStatus");if(status)status.textContent=voices.length?"Select an installed English voice":"Loading device voices…";
+}
+
 function speak(text){
  addMessage(text,"jarvis");
  if(muted || !("speechSynthesis" in window)){return;}
@@ -357,15 +404,11 @@ function speak(text){
   try{recognition.stop();}catch(e){}
  }
  const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="en-GB";
- utterance.rate=.92;
- utterance.pitch=.82;
  const voices=window.speechSynthesis.getVoices();
- const preferred=voices.find(v=>/en[-_]gb/i.test(v.lang)&&/male|daniel|george|ryan|arthur/i.test(v.name))
-  ||voices.find(v=>/en[-_]gb/i.test(v.lang))
-  ||voices.find(v=>/en[-_]in/i.test(v.lang))
-  ||voices.find(v=>/^en/i.test(v.lang));
- if(preferred) utterance.voice=preferred;
+ const profile=document.getElementById("voiceProfile");
+ const selected=profile&&profile.value!=="auto"?voices.find(v=>v.name===profile.value):null;
+ const preferred=selected||voices.find(v=>/en[-_]us/i.test(v.lang)&&/male|david|mark|guy|james/i.test(v.name))||voices.find(v=>/en[-_]gb/i.test(v.lang)&&/male|daniel|george|ryan|arthur/i.test(v.name))||voices.find(v=>/en[-_]us/i.test(v.lang))||voices.find(v=>/en[-_]gb/i.test(v.lang))||voices.find(v=>/en[-_]in/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+ utterance.lang=preferred?preferred.lang:"en-US";utterance.rate=.96;utterance.pitch=.72;if(preferred)utterance.voice=preferred;
  utterance.onend=()=>{speaking=false;if(shouldListen) scheduleRestart(650);};
  utterance.onerror=()=>{speaking=false;if(shouldListen) scheduleRestart(650);};
  window.speechSynthesis.speak(utterance);
@@ -622,7 +665,7 @@ $("networkStatus").classList.toggle("warn",!navigator.onLine);
 $("speechStatus").textContent=("speechSynthesis" in window)?"AVAILABLE":"UNSUPPORTED";
 $("speechStatus").classList.toggle("warn",!("speechSynthesis" in window));
 $("browserInfo").textContent=SpeechRecognition?"SPEECH INPUT AVAILABLE":"SPEECH INPUT UNSUPPORTED";
-if("speechSynthesis" in window)window.speechSynthesis.getVoices();
+if("speechSynthesis" in window){populateVoiceProfiles();window.speechSynthesis.addEventListener("voiceschanged",populateVoiceProfiles);}
 window.addEventListener("beforeunload",()=>{shouldListen=false;clearTimeout(restartTimer);if(recognition){try{recognition.stop();}catch(e){}}});
 })();
 </script>
