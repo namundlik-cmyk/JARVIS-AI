@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b16">
-<meta name="description" content="J.A.R.V.I.S 4.0 futuristic personal voice assistant interface">
-<title>J.A.R.V.I.S 4.0 — AI Core</title>
+<meta name="description" content="J.A.R.V.I.S 5.0 futuristic personal voice assistant interface">
+<title>J.A.R.V.I.S 5.0 — AI Core</title>
 <style>
 :root{color-scheme:dark;--bg:#050b16;--panel:rgba(8,22,40,.76);--line:rgba(55,190,255,.25);--cyan:#55e8ff;--blue:#258cff;--muted:#86a9c4;--green:#59ffc4;--shadow:0 0 28px rgba(0,174,255,.14),inset 0 0 24px rgba(0,130,220,.06)}
 *{box-sizing:border-box}
@@ -113,13 +113,52 @@ main{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(330px,1.35fr)
 @media(max-width:1050px){main{grid-template-columns:minmax(190px,.8fr) minmax(280px,1.1fr)}.console{grid-column:1/-1;min-height:380px}.conversation{height:260px}.core-stage{grid-column:2;grid-row:1;min-height:490px}.left-panel{grid-column:1;grid-row:1}.bottombar{grid-template-columns:1fr auto}.footer-meta{display:none}}
 @media(max-width:680px){#app{padding:9px;gap:9px}.topbar{grid-template-columns:1fr auto;padding:11px 13px;min-height:65px}.brand{display:none}.top-right{grid-column:2;grid-row:1}.clock{font-size:20px}.date{font-size:8px}.live-state{font-size:9px}main{display:flex;flex-direction:column;min-height:0}.core-stage{order:0;min-height:360px}.left-panel{order:1}.console{order:2;min-height:380px}.panel{padding:14px}.core-wrap{width:min(75%,300px)}.core-caption{bottom:1%}.bottombar{grid-template-columns:1fr;justify-items:center;padding:13px}.shortcuts{justify-content:center}.mic-area{grid-row:1}.footer-meta{display:block;text-align:center}.conversation{height:270px}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* JARVIS 5.0 COMMAND-CENTER REDESIGN */
+:root{--green:#55bfff;--panel:rgba(5,20,40,.82);--line:rgba(65,190,255,.32);--shadow:0 0 32px rgba(0,145,255,.18),inset 0 0 26px rgba(0,130,220,.08)}
+body{background:radial-gradient(ellipse at 50% 42%,#0b3156 0%,#07182d 42%,#020712 82%)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(180deg,transparent 49.8%,rgba(60,185,255,.035) 50%,transparent 50.2%);background-size:100% 6px;opacity:.35}
+#app{z-index:1;width:min(1720px,100%);padding:clamp(9px,1.4vw,22px);gap:clamp(9px,1vw,15px)}
+.topbar,.panel,.bottombar{border-radius:5px;background:linear-gradient(145deg,rgba(7,29,53,.9),rgba(3,13,29,.88));border-color:rgba(70,194,255,.36);box-shadow:0 0 24px rgba(0,132,255,.12),inset 0 0 22px rgba(27,143,220,.06)}
+.topbar{border-left:3px solid #39c8ff;border-right:3px solid #39c8ff}
+.brand-name{letter-spacing:8px;text-shadow:0 0 8px #25bfff,0 0 24px #087fff}
+.live-state,.status-value{color:#55caff}
+.panel{position:relative}
+.panel:before,.bottombar:before{content:"";position:absolute;top:0;left:14px;width:64px;height:2px;background:#55dfff;box-shadow:0 0 12px #19aaff}
+.panel-heading{font-size:10px;letter-spacing:2.4px;text-shadow:0 0 10px rgba(45,190,255,.4)}
+.status-row{border-bottom-color:rgba(72,180,240,.18)}
+.status-value.warn{color:#8dbfff}
+.control,.shortcut,.action-btn,.memory-entry button,.memory-actions button,.memory-delete{border-radius:3px;border-color:rgba(65,190,255,.42);background:linear-gradient(120deg,rgba(7,65,105,.88),rgba(4,27,53,.95));text-shadow:0 0 8px rgba(70,200,255,.35)}
+.control.primary,.start-btn{background:linear-gradient(110deg,#075b91,#123b78);border-color:#65dcff}
+.note{border-left-color:#37c8ff;background:rgba(15,83,135,.16)}
+.core-stage{min-height:570px;border:1px solid rgba(58,178,255,.24);background:radial-gradient(ellipse at center,rgba(9,73,126,.16),rgba(2,12,27,.18) 68%,transparent 70%);clip-path:polygon(0 3%,3% 0,97% 0,100% 3%,100% 97%,97% 100%,3% 100%,0 97%)}
+.core-stage:after{content:"";position:absolute;inset:7%;border:1px solid rgba(65,195,255,.16);border-radius:50%;pointer-events:none}
+.core-wrap{width:min(82%,440px)}
+.core-orb{box-shadow:0 0 28px #1bcfff,0 0 90px rgba(0,145,255,.8),inset -14px -16px 32px rgba(0,0,0,.65),inset 7px 8px 24px rgba(205,255,255,.48)}
+.core-caption strong{letter-spacing:5px;text-shadow:0 0 14px #13bfff}
+.core-caption span{letter-spacing:2.5px}
+.core-stage.listening .core-orb{box-shadow:0 0 34px #4adfff,0 0 105px rgba(0,160,255,.85),inset -14px -16px 32px rgba(0,0,0,.6)}
+.core-stage.listening .ring{border-color:rgba(79,220,255,.9)}
+.console{border-top:2px solid rgba(67,196,255,.52)}
+.message.jarvis{border-radius:3px;border-left:2px solid #35caff;background:rgba(5,54,91,.48)}
+.message.user{border-radius:3px;border-right:2px solid #438dff}
+.composer input,.memory-entry input{border-radius:3px;border-color:rgba(69,180,240,.4)}
+.composer button{border-radius:3px;background:linear-gradient(120deg,#075b91,#123b78)}
+.mic-button{border-color:#70dfff;background:radial-gradient(circle at 35% 25%,#176b9b,#061c37 72%);box-shadow:0 0 24px rgba(0,170,255,.5),inset 0 0 15px rgba(0,184,255,.2)}
+.mic-button.active{background:radial-gradient(circle,#126b9d,#062b43);box-shadow:0 0 30px rgba(0,180,255,.8)}
+.memory-vault{border-radius:4px;border-color:rgba(55,190,255,.3);background:rgba(3,17,33,.58)}
+.start-card{border-radius:5px;border-color:rgba(72,203,255,.55)}
+.footer-meta{color:#82b7d8}
+@media(max-width:1050px){.core-stage{min-height:490px}}
+@media(max-width:680px){.core-stage{min-height:340px}.panel{border-radius:5px}.topbar{border-radius:5px}}
+
 </style>
 </head>
 <body>
 <div id="startScreen" class="overlay">
  <div class="start-card">
   <div class="start-mark">J.A.R.V.I.S</div>
-  <div class="start-version">AI CORE · SYSTEM 4.0</div>
+  <div class="start-version">AI CORE · SYSTEM 5.0</div>
   <p>Initialize the voice interface. Microphone access is requested only after you press the button. Keep this browser tab open for voice activation.</p>
   <button class="start-btn" id="startBtn">INITIALIZE SYSTEM</button>
   <p style="font-size:10px;margin-bottom:0">Wake phrase: <strong>“Hey Jarvis”</strong><br>Browser speech recognition support and microphone permission are required.</p>
@@ -129,7 +168,7 @@ main{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(330px,1.35fr)
 <div id="app">
  <header class="topbar">
   <div><div id="clock" class="clock">--:--:--</div><div id="date" class="date">Loading date…</div></div>
-  <div class="brand"><div class="brand-name">J.A.R.V.I.S</div><div class="brand-sub eyebrow">PERSONAL ASSISTANT · VERSION 4.0</div></div>
+  <div class="brand"><div class="brand-name">J.A.R.V.I.S</div><div class="brand-sub eyebrow">PERSONAL ASSISTANT · VERSION 5.0</div></div>
   <div class="top-right"><div class="live-state"><i class="dot"></i><span id="systemStatus">STANDBY</span></div><div class="date">VOICE INTERFACE</div></div>
  </header>
 
@@ -169,7 +208,7 @@ main{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(330px,1.35fr)
    <div class="core-wrap">
     <div class="core-halo"></div>
     <div class="ring ring-four"></div><div class="ring ring-three"></div><div class="ring ring-two"></div><div class="ring ring-one"></div>
-    <div class="core-orb"><div class="core-text"><strong>JARVIS</strong><span>AI CORE · 4.0</span></div></div>
+    <div class="core-orb"><div class="core-text"><strong>JARVIS</strong><span>AI CORE · 5.0</span></div></div>
    </div>
    <div class="core-caption"><strong id="coreState">SYSTEM STANDBY</strong><span>NEURAL INTERFACE · HOLOGRAPHIC DISPLAY</span></div>
   </section>
@@ -177,7 +216,7 @@ main{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(330px,1.35fr)
   <section class="panel console">
    <h2 class="panel-heading">◈ VOICE CONSOLE <small>SESSION LOG</small></h2>
    <div class="conversation" id="chat" aria-live="polite">
-    <div class="message jarvis"><span class="sender">JARVIS · SYSTEM</span>JARVIS 4.0 interface initialized. Press Initialize System, then say “Hey Jarvis”.</div>
+    <div class="message jarvis"><span class="sender">JARVIS · SYSTEM</span>JARVIS 5.0 command center initialized. Press Initialize System, then say “Hey Jarvis”.</div>
    </div>
    <form class="composer" id="commandForm">
     <input id="commandInput" type="text" autocomplete="off" placeholder="Type a supported command…" aria-label="Type a command">
@@ -197,7 +236,7 @@ main{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(330px,1.35fr)
    <button class="shortcut" data-site="wikipedia">Wikipedia</button>
   </div>
   <div class="mic-area"><button class="mic-button" id="micButton" aria-label="Start or stop microphone">🎙</button><div class="mic-label" id="micLabel">MICROPHONE STANDBY</div></div>
-  <div class="footer-meta"><div>J.A.R.V.I.S 4.0 · BROWSER MODE</div><div id="browserInfo">VOICE SUPPORT CHECKING</div></div>
+  <div class="footer-meta"><div>J.A.R.V.I.S 5.0 · BROWSER MODE</div><div id="browserInfo">VOICE SUPPORT CHECKING</div></div>
  </footer>
 </div>
 
@@ -299,6 +338,9 @@ function processCommand(raw){
  }
  if(c==="mute voice"||c==="mute yourself"){muted=true;addMessage("Voice output muted. Use Unmute Voice to restore spoken responses.");$("muteBtn").textContent="♫ UNMUTE VOICE";return;}
  if(c==="unmute voice"||c==="speak again"){muted=false;speak("Voice output restored, Boss.");$("muteBtn").textContent="♫ MUTE VOICE";return;}
+ if(c==="what do you remember"||c==="read my memory"||c==="show my memories"){const saved=readMemories();return speak(saved.length?"Your saved notes are: "+saved.map((item,index)=>(index+1)+". "+item.text).join(". "):"Your Memory Vault is empty, Boss.");}
+ const rememberMatch=text.match(/^(?:remember|save to memory|note that)\\s+(.+)$/i);
+ if(rememberMatch){saveMemoryFromVoice(rememberMatch[1]);return;}
  const openMatch=c.match(/^(?:please\s+)?open\s+(youtube|google|netflix|prime(?:\s+video)?|gmail|wikipedia)$/);
  if(openMatch){const name=openMatch[1].replace(/\s+/g,"");return openSite(name==="primevideo"?"prime":name);}
  const searchMatch=c.match(/^(?:search(?:\s+for)?|google)\s+(.+)$/);
@@ -309,14 +351,14 @@ function processCommand(raw){
  if(c.includes("what is the date")||c.includes("today's date")||c==="date"||c==="what day is it"){
   return speak("Today is "+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+", Boss.");
  }
- if(c.includes("who are you"))return speak("I am JARVIS 4.0, a browser-based personal assistant interface. I can respond to supported voice commands and open selected websites.");
+ if(c.includes("who are you"))return speak("I am JARVIS 5.0. My command-center interface and browser voice controls are online. My natural AI brain is not connected yet. I can respond to supported voice commands and open selected websites.");
  if(c.includes("how are you")||c==="hello"||c==="hi")return speak("All available browser systems are operational, Boss. How may I assist?");
  if(c.includes("network status")||c.includes("are you online"))return speak(navigator.onLine?"Network connection is available, Boss.":"The browser reports that you are offline, Boss.");
  if(c.includes("help")||c.includes("what can you do"))return showHelp();
  speak("I can handle supported browser commands, Boss. Natural AI conversation is not connected yet.");
 }
 function showHelp(){
- const help="Available commands: open YouTube, Google, Netflix, Prime Video, Gmail or Wikipedia; search for followed by a topic; tell me the time; what is the date; who are you; network status; mute voice; unmute voice; and go to sleep.";
+ const help="Available commands: Hey Jarvis; open YouTube, Google, Netflix, Prime Video, Gmail or Wikipedia; search for followed by a topic; remember followed by a note; what do you remember; tell me the time; what is the date; who are you; network status; mute voice; unmute voice; and go to sleep.";
  speak(help);
 }
 function handleRecognizedSpeech(transcript){
@@ -451,6 +493,13 @@ function readMemories(){
 function writeMemories(items){
  try{localStorage.setItem(MEMORY_KEY,JSON.stringify(items.slice(0,30)));return true;}
  catch(error){addMessage("Memory storage is unavailable in this browser.");return false;}
+}
+function saveMemoryFromVoice(note){
+ const value=String(note||"").trim().slice(0,240);
+ if(!value){speak("Please tell me what to remember.");return;}
+ const items=readMemories();
+ items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),text:value});
+ if(writeMemories(items)){renderMemories();speak("Saved to your local Memory Vault: "+value);}
 }
 function renderMemories(){
  const list=$("memoryList");
