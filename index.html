@@ -1,38 +1,379 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JARVIS AI</title>
+<title>J.A.R.V.I.S 3.0</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#030b18;color:#d9f5ff;
- font-family:Arial,sans-serif;text-align:center;
- min-height:100vh;padding:25px;
+ margin:0;background:#020812;color:#d9f8ff;
+ font-family:Arial,sans-serif;overflow:hidden
 }
-h1{color:#42d9ff;letter-spacing:8px;margin-top:25px}
-#clock{font-size:32px;margin:20px}
-.ring{
- width:190px;height:190px;border-radius:50%;
- border:3px solid #16bfea;
- box-shadow:0 0 25px #008cff, inset 0 0 25px #008cff;
- margin:35px auto;display:flex;align-items:center;
- justify-content:center;font-size:25px;
- animation:pulse 2s infinite;
+#app{
+ width:100vw;height:100dvh;padding:9px;gap:8px;
+ display:grid;grid-template-rows:60px 1fr 85px;
+ background:radial-gradient(circle at center,#07345a,#020812 70%)
 }
-@keyframes pulse{
- 50%{box-shadow:0 0 45px #00cfff,inset 0 0 35px #008cff}
+header,.panel,footer{
+ border:1px solid #087cae;border-radius:12px;
+ background:#031426cc;box-shadow:0 0 14px #006ca5 inset
 }
-.panel{
- max-width:500px;margin:20px auto;padding:20px;
- border:1px solid #167ba8;border-radius:15px;
- background:#07172b;
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px}
+.brand{font-size:clamp(17px,3vw,28px);letter-spacing:4px;color:#45dfff}
+.sub{font-size:9px;letter-spacing:2px;color:#9adfff}
+.status{color:#00ff9d;font-size:12px}
+main{
+ display:grid;grid-template-columns:1fr 1.3fr 1fr;
+ gap:8px;min-height:0
 }
-input{
- width:70%;padding:13px;border-radius:8px;
- border:1px solid #19bce9;background:#06101e;
- color:white;
+.panel{padding:12px;min-height:0;overflow:hidden}
+h3{font-size:12px;letter-spacing:2px;color:#28dfff}
+.stat{
+ display:flex;justify-content:space-between;
+ border-bottom:1px solid #123b54;padding:11px 0;font-size:11px
 }
-button{
- padding
+.good{color:#00ff9d}
+.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.shortcuts button{
+ background:#061c30;border:1px solid #0789c3;
+ color:#7deaff;padding:10px 3px;border-radius:8px;font-size:11px
+}
+.center{display:flex;align-items:center;justify-content:center;min-height:0}
+.reactor{
+ width:min(75%,35vh);aspect-ratio:1;border-radius:50%;
+ border:5px solid #078dd5;display:flex;align-items:center;
+ justify-content:center;box-shadow:0 0 22px #00aaff,0 0 50px #0066aa inset;
+ animation:pulse 3s infinite;position:relative
+}
+.reactor:before,.reactor:after{
+ content:"";position:absolute;border-radius:50%;
+ border:2px dashed #21cfff;inset:12px;
+ animation:spin 18s linear infinite
+}
+.reactor:after{inset:28px;animation-direction:reverse}
+.core{
+ width:55%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#0b6c9e,#031222 70%);
+ border:2px solid #42dcff;display:flex;align-items:center;
+ justify-content:center;color:#8beaff;font-size:clamp(19px,3vw,32px);
+ text-shadow:0 0 15px #00cfff
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 35px #00bfff,0 0 70px #0066aa inset}}
+.chat{height:calc(100% - 25px);overflow:auto;display:flex;flex-direction:column;gap:9px;font-size:11px}
+.msg{padding:9px;border:1px solid #087cae;border-radius:10px;background:#06223a;line-height:1.4;max-width:95%}
+.user{align-self:flex-end;color:white}
+.jarvis{align-self:flex-start;color:#7deaff}
+footer{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.mic{
+ width:43px;height:43px;border-radius:50%;background:#052b47;
+ border:2px solid #22cfff;color:#54e5ff;font-size:20px;
+ box-shadow:0 0 18px #00aaff
+}
+#listenText{font-size:11px;color:#48dcff}
+#startScreen{
+ position:fixed;inset:0;background:#020812;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:17px;text-align:center;padding:20px
+}
+#startScreen h1{color:#36dfff;letter-spacing:7px}
+#startBtn{
+ background:#063553;color:#8ceeff;border:1px solid #22cfff;
+ border-radius:30px;padding:15px 28px;font-size:15px;
+ box-shadow:0 0 20px #007dbb
+}
+.small{font-size:11px;color:#8bb9ce;max-width:320px;line-height:1.5}
+@media(max-width:650px){
+ #app{padding:5px;gap:5px;grid-template-rows:52px 1fr 75px}
+ main{grid-template-columns:.9fr 1.1fr .95fr;gap:5px}
+ .panel{padding:6px}
+ h3{font-size:9px;letter-spacing:1px}
+ .stat{font-size:8px;padding:8px 0}
+ .shortcuts{grid-template-columns:1fr}
+ .shortcuts button{font-size:8px;padding:7px 1px}
+ .sub{font-size:7px;letter-spacing:1px}
+ .status{font-size:9px}
+ .chat{font-size:9px}
+ .msg{padding:6px}
+ .brand{letter-spacing:2px}
+}
+</style>
+</head>
+<body>
+
+<div id="startScreen">
+ <h1>J.A.R.V.I.S</h1>
+ <div class="small">PERSONAL AI ASSISTANT · VERSION 3.0</div>
+ <button id="startBtn">START JARVIS</button>
+ <div class="small">
+ Allow microphone permission. Keep this page open and active.
+ </div>
+</div>
+
+<div id="app">
+ <header>
+  <div>
+   <div id="clock" class="brand">00:00:00</div>
+   <div id="date" class="sub"></div>
+  </div>
+  <div style="text-align:center">
+   <div class="brand">J.A.R.V.I.S</div>
+   <div class="sub">PERSONAL AI ASSISTANT</div>
+  </div>
+  <div style="text-align:right">
+   <div class="status" id="systemStatus">● OFFLINE</div>
+   <div class="sub">VOICE SYSTEM</div>
+  </div>
+ </header>
+
+ <main>
+  <section class="panel">
+   <h3>◈ SYSTEM STATUS</h3>
+   <div class="stat"><span>AI CORE</span><span class="good">ONLINE</span></div>
+   <div class="stat"><span>MICROPHONE</span><span id="micStatus">OFF</span></div>
+   <div class="stat"><span>NETWORK</span><span class="good">READY</span></div>
+   <div class="stat"><span>VOICE</span><span class="good">READY</span></div>
+
+   <h3 style="margin-top:20px">QUICK ACCESS</h3>
+   <div class="shortcuts">
+    <button onclick="openSite('youtube')">▶ YouTube</button>
+    <button onclick="openSite('netflix')">NETFLIX</button>
+    <button onclick="openSite('prime')">PRIME VIDEO</button>
+    <button onclick="openSite('google')">GOOGLE</button>
+    <button onclick="openSite('gmail')">GMAIL</button>
+    <button onclick="openSite('wikipedia')">WIKIPEDIA</button>
+   </div>
+  </section>
+
+  <section class="center">
+   <div class="reactor"><div class="core">JARVIS</div></div>
+  </section>
+
+  <section class="panel">
+   <h3>◈ VOICE CONSOLE</h3>
+   <div class="chat" id="chat">
+    <div class="msg jarvis">JARVIS initialized. Awaiting activation, Boss.</div>
+   </div>
+  </section>
+ </main>
+
+ <footer>
+  <button class="mic" aria-label="Microphone">🎙</button>
+  <div id="listenText">VOICE SYSTEM STANDBY</div>
+  <div class="sub">SAY "HEY JARVIS" TO ACTIVATE</div>
+ </footer>
+</div>
+
+<script>
+const SpeechRecognition =
+ window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition;
+let listening=false;
+let awake=false;
+let shouldListen=false;
+let restartTimer=null;
+
+const chat=document.getElementById("chat");
+const listenText=document.getElementById("listenText");
+const micStatus=document.getElementById("micStatus");
+const systemStatus=document.getElementById("systemStatus");
+
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clock").textContent=
+  now.toLocaleTimeString("en-GB");
+ document.getElementById("date").textContent=
+  now.toDateString();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+function addMessage(text,who="jarvis"){
+ const div=document.createElement("div");
+ div.className="msg "+who;
+ div.textContent=text;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function speak(text){
+ addMessage(text,"jarvis");
+ if(!("speechSynthesis" in window)) return;
+
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="en-GB";
+ utterance.rate=.92;
+ utterance.pitch=.85;
+
+ const voices=speechSynthesis.getVoices();
+ const british=voices.find(v=>
+  v.lang && v.lang.toLowerCase().startsWith("en-gb")
+ );
+ if(british) utterance.voice=british;
+ speechSynthesis.speak(utterance);
+}
+
+const sites={
+ youtube:"https://www.youtube.com",
+ netflix:"https://www.netflix.com",
+ prime:"https://www.primevideo.com",
+ google:"https://www.google.com",
+ gmail:"https://mail.google.com",
+ wikipedia:"https://www.wikipedia.org"
+};
+
+function openSite(name){
+ if(!sites[name]) return;
+ window.open(sites[name],"_blank");
+ speak("Opening "+name+", Boss.");
+}
+
+function processCommand(text){
+ const c=text.toLowerCase().trim();
+ addMessage(text,"user");
+
+ if(c.includes("go to sleep") || c.includes("sleep jarvis")){
+  awake=false;
+  speak("Entering standby mode, Boss.");
+  listenText.textContent='SAY "HEY JARVIS" TO ACTIVATE';
+  return;
+ }
+
+ if(c.includes("open youtube")) return openSite("youtube");
+ if(c.includes("open netflix")) return openSite("netflix");
+ if(c.includes("open prime")) return openSite("prime");
+ if(c.includes("open google")) return openSite("google");
+ if(c.includes("open gmail")) return openSite("gmail");
+ if(c.includes("open wikipedia")) return openSite("wikipedia");
+
+ if(c.includes("what time") || c.includes("tell me the time")){
+  speak("The time is "+new Date().toLocaleTimeString("en-GB")+", Boss.");
+  return;
+ }
+
+ if(c.includes("what is the date") || c.includes("today's date")){
+  speak("Today is "+new Date().toDateString()+", Boss.");
+  return;
+ }
+
+ if(c.includes("who are you")){
+  speak("I am JARVIS, your personal voice assistant. Always at your service, Boss.");
+  return;
+ }
+
+ if(c.includes("hello") || c.includes("how are you")){
+  speak("All systems are running smoothly, Boss. How may I help?");
+  return;
+ }
+
+ if(c.includes("help") || c.includes("what can you do")){
+  speak("I can open supported websites and tell you the time and date. More features can be integrated later.");
+  return;
+ }
+
+ speak("I heard you, Boss, but that command is not available yet.");
+}
+
+function handleSpeech(text){
+ const c=text.toLowerCase();
+
+ if(!awake){
+  if(c.includes("hey jarvis") ||
+     c.includes("jarvis wake up") ||
+     c.includes("hello jarvis")){
+   awake=true;
+   listenText.textContent="JARVIS ACTIVE · LISTENING";
+   speak("Yes, Boss?");
+  }
+  return;
+ }
+
+ const cleaned=text
+  .replace(/hey jarvis/ig,"")
+  .replace(/jarvis/ig,"")
+  .trim();
+
+ if(cleaned) processCommand(cleaned);
+}
+
+function startListening(){
+ if(!SpeechRecognition){
+  listenText.textContent="VOICE RECOGNITION NOT SUPPORTED";
+  speak("Voice recognition is not supported in this browser. Please try another supported browser.");
+  return;
+ }
+
+ if(listening) return;
+
+ recognition=new SpeechRecognition();
+ recognition.lang="en-IN";
+ recognition.continuous=true;
+ recognition.interimResults=false;
+
+ recognition.onstart=()=>{
+  listening=true;
+  micStatus.textContent="READY";
+  micStatus.className="good";
+  systemStatus.textContent="● SYSTEM ONLINE";
+  listenText.textContent='SAY "HEY JARVIS"';
+ };
+
+ recognition.onresult=(event)=>{
+  const result=event.results[event.results.length-1];
+  if(result.isFinal){
+   handleSpeech(result[0].transcript);
+  }
+ };
+
+ recognition.onerror=(event)=>{
+  if(event.error==="not-allowed" ||
+     event.error==="service-not-allowed"){
+   shouldListen=false;
+   listenText.textContent="MICROPHONE PERMISSION DENIED";
+   micStatus.textContent="BLOCKED";
+   systemStatus.textContent="● MICROPHONE ERROR";
+  }else if(event.error==="audio-capture"){
+   listenText.textContent="MICROPHONE NOT FOUND";
+  }
+ };
+
+ recognition.onend=()=>{
+  listening=false;
+  if(shouldListen){
+   clearTimeout(restartTimer);
+   restartTimer=setTimeout(()=>{
+    if(shouldListen) {
+     try{recognition.start()}catch(e){}
+    }
+   },900);
+  }else{
+   micStatus.textContent="OFF";
+   systemStatus.textContent="● OFFLINE";
+  }
+ };
+
+ try{
+  recognition.start();
+ }catch(e){
+  listenText.textContent="PLEASE TRY STARTING AGAIN";
+ }
+}
+
+document.getElementById("startBtn").addEventListener("click",()=>{
+ shouldListen=true;
+ document.getElementById("startScreen").style.display="none";
+ startListening();
+});
+
+window.addEventListener("beforeunload",()=>{
+ shouldListen=false;
+ clearTimeout(restartTimer);
+ if(recognition) recognition.stop();
+});
+</script>
+</body>
+</html>
