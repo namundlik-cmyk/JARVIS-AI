@@ -339,7 +339,7 @@ function processCommand(raw){
  if(c==="mute voice"||c==="mute yourself"){muted=true;addMessage("Voice output muted. Use Unmute Voice to restore spoken responses.");$("muteBtn").textContent="♫ UNMUTE VOICE";return;}
  if(c==="unmute voice"||c==="speak again"){muted=false;speak("Voice output restored, Boss.");$("muteBtn").textContent="♫ MUTE VOICE";return;}
  if(c==="what do you remember"||c==="read my memory"||c==="show my memories"){const saved=readMemories();return speak(saved.length?"Your saved notes are: "+saved.map((item,index)=>(index+1)+". "+item.text).join(". "):"Your Memory Vault is empty, Boss.");}
- const rememberMatch=text.match(/^(?:remember|save to memory|note that)\\s+(.+)$/i);
+ const rememberMatch=text.match(/^(?:remember|save to memory|note that)\s+(.+)$/i);
  if(rememberMatch){saveMemoryFromVoice(rememberMatch[1]);return;}
  const openMatch=c.match(/^(?:please\s+)?open\s+(youtube|google|netflix|prime(?:\s+video)?|gmail|wikipedia)$/);
  if(openMatch){const name=openMatch[1].replace(/\s+/g,"");return openSite(name==="primevideo"?"prime":name);}
