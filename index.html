@@ -4,376 +4,426 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>J.A.R.V.I.S 3.0</title>
+<meta name="theme-color" content="#050b16">
+<meta name="description" content="J.A.R.V.I.S 4.0 futuristic personal voice assistant interface">
+<title>J.A.R.V.I.S 4.0 — AI Core</title>
 <style>
+:root{color-scheme:dark;--bg:#050b16;--panel:rgba(8,22,40,.76);--line:rgba(55,190,255,.25);--cyan:#55e8ff;--blue:#258cff;--muted:#86a9c4;--green:#59ffc4;--shadow:0 0 28px rgba(0,174,255,.14),inset 0 0 24px rgba(0,130,220,.06)}
 *{box-sizing:border-box}
-body{
- margin:0;background:#020812;color:#d9f8ff;
- font-family:Arial,sans-serif;overflow:hidden
-}
-#app{
- width:100vw;height:100dvh;padding:9px;gap:8px;
- display:grid;grid-template-rows:60px 1fr 85px;
- background:radial-gradient(circle at center,#07345a,#020812 70%)
-}
-header,.panel,footer{
- border:1px solid #087cae;border-radius:12px;
- background:#031426cc;box-shadow:0 0 14px #006ca5 inset
-}
-header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px}
-.brand{font-size:clamp(17px,3vw,28px);letter-spacing:4px;color:#45dfff}
-.sub{font-size:9px;letter-spacing:2px;color:#9adfff}
-.status{color:#00ff9d;font-size:12px}
-main{
- display:grid;grid-template-columns:1fr 1.3fr 1fr;
- gap:8px;min-height:0
-}
-.panel{padding:12px;min-height:0;overflow:hidden}
-h3{font-size:12px;letter-spacing:2px;color:#28dfff}
-.stat{
- display:flex;justify-content:space-between;
- border-bottom:1px solid #123b54;padding:11px 0;font-size:11px
-}
-.good{color:#00ff9d}
-.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.shortcuts button{
- background:#061c30;border:1px solid #0789c3;
- color:#7deaff;padding:10px 3px;border-radius:8px;font-size:11px
-}
-.center{display:flex;align-items:center;justify-content:center;min-height:0}
-.reactor{
- width:min(75%,35vh);aspect-ratio:1;border-radius:50%;
- border:5px solid #078dd5;display:flex;align-items:center;
- justify-content:center;box-shadow:0 0 22px #00aaff,0 0 50px #0066aa inset;
- animation:pulse 3s infinite;position:relative
-}
-.reactor:before,.reactor:after{
- content:"";position:absolute;border-radius:50%;
- border:2px dashed #21cfff;inset:12px;
- animation:spin 18s linear infinite
-}
-.reactor:after{inset:28px;animation-direction:reverse}
-.core{
- width:55%;aspect-ratio:1;border-radius:50%;
- background:radial-gradient(circle,#0b6c9e,#031222 70%);
- border:2px solid #42dcff;display:flex;align-items:center;
- justify-content:center;color:#8beaff;font-size:clamp(19px,3vw,32px);
- text-shadow:0 0 15px #00cfff
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{50%{box-shadow:0 0 35px #00bfff,0 0 70px #0066aa inset}}
-.chat{height:calc(100% - 25px);overflow:auto;display:flex;flex-direction:column;gap:9px;font-size:11px}
-.msg{padding:9px;border:1px solid #087cae;border-radius:10px;background:#06223a;line-height:1.4;max-width:95%}
-.user{align-self:flex-end;color:white}
-.jarvis{align-self:flex-start;color:#7deaff}
-footer{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px}
-.mic{
- width:43px;height:43px;border-radius:50%;background:#052b47;
- border:2px solid #22cfff;color:#54e5ff;font-size:20px;
- box-shadow:0 0 18px #00aaff
-}
-#listenText{font-size:11px;color:#48dcff}
-#startScreen{
- position:fixed;inset:0;background:#020812;z-index:10;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;gap:17px;text-align:center;padding:20px
-}
-#startScreen h1{color:#36dfff;letter-spacing:7px}
-#startBtn{
- background:#063553;color:#8ceeff;border:1px solid #22cfff;
- border-radius:30px;padding:15px 28px;font-size:15px;
- box-shadow:0 0 20px #007dbb
-}
-.small{font-size:11px;color:#8bb9ce;max-width:320px;line-height:1.5}
-@media(max-width:650px){
- #app{padding:5px;gap:5px;grid-template-rows:52px 1fr 75px}
- main{grid-template-columns:.9fr 1.1fr .95fr;gap:5px}
- .panel{padding:6px}
- h3{font-size:9px;letter-spacing:1px}
- .stat{font-size:8px;padding:8px 0}
- .shortcuts{grid-template-columns:1fr}
- .shortcuts button{font-size:8px;padding:7px 1px}
- .sub{font-size:7px;letter-spacing:1px}
- .status{font-size:9px}
- .chat{font-size:9px}
- .msg{padding:6px}
- .brand{letter-spacing:2px}
-}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:#e6f8ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 43%,#0a2542 0%,#071426 38%,#040914 78%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(71,174,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(71,174,255,.08) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at center,#000,transparent 82%)}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#app{width:min(1600px,100%);min-height:100vh;margin:auto;padding:18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;position:relative}
+.topbar,.panel,.bottombar{border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:16px}
+.topbar{min-height:76px;padding:13px 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.clock{font-size:clamp(20px,2.3vw,29px);font-weight:650;letter-spacing:2px;color:#e5faff;font-variant-numeric:tabular-nums}
+.date,.eyebrow,.micro-label{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.brand{text-align:center}
+.brand-name{font-size:clamp(18px,2.3vw,27px);letter-spacing:6px;color:var(--cyan);text-shadow:0 0 18px rgba(40,205,255,.6);font-weight:700}
+.brand-sub{margin-top:4px}
+.top-right{text-align:right}
+.live-state{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:11px;letter-spacing:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+main{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(330px,1.35fr) minmax(260px,.95fr);gap:14px;min-height:590px}
+.panel{padding:18px;min-width:0;overflow:hidden}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 17px;color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}
+.panel-heading small{color:var(--muted);font-size:9px;font-weight:500;letter-spacing:1px}
+.status-list{display:grid;gap:0}
+.status-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(90,180,230,.12);font-size:11px;color:#b6d3e5}
+.status-value{color:var(--green);font-size:10px;letter-spacing:1px}
+.status-value.warn{color:#ffc66e}
+.section-label{margin:23px 0 11px;color:#91b6d0;font-size:10px;letter-spacing:2px}
+.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.control,.shortcut,.action-btn{border:1px solid rgba(53,178,240,.34);background:linear-gradient(135deg,rgba(8,48,78,.9),rgba(5,22,40,.88));color:#bcefff;border-radius:10px;padding:11px 9px;font-size:10px;letter-spacing:.7px;transition:.2s}
+.control:hover,.shortcut:hover,.action-btn:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 18px rgba(0,174,255,.18);transform:translateY(-1px)}
+.control.primary{background:linear-gradient(135deg,#07547a,#102d61);color:#fff}
+.control:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.note{margin-top:15px;padding:10px;border-left:2px solid #287fb2;background:rgba(20,70,100,.15);font-size:10px;line-height:1.55;color:#8eafc5}
+.core-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:520px;overflow:hidden}
+.core-stage:before{content:"";position:absolute;width:min(92%,540px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(0,132,255,.15),rgba(0,90,180,.04) 48%,transparent 70%);filter:blur(12px)}
+.core-wrap{width:min(78%,390px);aspect-ratio:1;position:relative;display:grid;place-items:center;isolation:isolate}
+.core-halo{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,rgba(39,194,255,.22),rgba(0,95,200,.08) 48%,transparent 70%);filter:blur(18px);animation:halo 4s ease-in-out infinite}
+.core-orb{position:relative;width:48%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 34% 27%,#d9ffff 0%,#67eaff 5%,#168cc9 18%,#073b70 43%,#03172f 72%,#010914 100%);border:1px solid rgba(157,244,255,.95);box-shadow:0 0 22px #1bcfff,0 0 65px rgba(0,145,255,.75),inset -14px -16px 32px rgba(0,0,0,.65),inset 7px 8px 24px rgba(205,255,255,.48);animation:corePulse 4s ease-in-out infinite;z-index:3}
+.core-orb:before{content:"";position:absolute;inset:12%;border-radius:50%;border:1px solid rgba(164,244,255,.5);box-shadow:inset 0 0 22px rgba(62,216,255,.24)}
+.core-text{text-align:center;z-index:1;text-shadow:0 0 14px #49eaff}
+.core-text strong{display:block;font-size:clamp(17px,2.1vw,26px);letter-spacing:3px}
+.core-text span{display:block;margin-top:7px;font-size:8px;letter-spacing:2.5px;color:#b5f5ff}
+.ring{position:absolute;border:1px solid rgba(65,213,255,.68);border-radius:50%;box-shadow:0 0 12px rgba(0,172,255,.22),inset 0 0 12px rgba(0,172,255,.1)}
+.ring:before,.ring:after{content:"";position:absolute;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.ring-one{inset:1%;transform:rotateX(68deg) rotateZ(-18deg);animation:spinA 13s linear infinite}
+.ring-one:before{width:7px;height:7px;top:9%;left:19%}
+.ring-two{inset:-7%;transform:rotateY(67deg) rotateZ(20deg);border-style:dashed;animation:spinB 18s linear infinite}
+.ring-two:after{width:5px;height:5px;right:12%;bottom:21%}
+.ring-three{inset:-15%;transform:rotateX(72deg) rotateZ(35deg);border-color:rgba(39,146,255,.65);animation:spinC 22s linear infinite}
+.ring-four{inset:-23%;transform:rotateY(72deg) rotateZ(-28deg);border-style:dotted;border-color:rgba(93,231,255,.38);animation:spinB 30s linear infinite reverse}
+.core-caption{position:absolute;bottom:6%;left:0;right:0;text-align:center}
+.core-caption strong{display:block;color:var(--cyan);font-size:11px;letter-spacing:4px}
+.core-caption span{display:block;margin-top:7px;color:#769db9;font-size:9px;letter-spacing:2px}
+.core-stage.listening .core-orb{box-shadow:0 0 30px #4affec,0 0 90px rgba(0,255,220,.65),inset -14px -16px 32px rgba(0,0,0,.6)}
+.core-stage.listening .ring{border-color:rgba(79,255,223,.8)}
+@keyframes spinA{to{transform:rotateX(68deg) rotateZ(342deg)}}
+@keyframes spinB{to{rotate:360deg}}
+@keyframes spinC{to{transform:rotateX(72deg) rotateZ(395deg)}}
+@keyframes corePulse{50%{filter:brightness(1.18);transform:scale(1.035)}}
+@keyframes halo{50%{opacity:.55;transform:scale(1.12)}}
+.console{display:flex;flex-direction:column;min-height:0}
+.conversation{height:390px;min-height:250px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px 3px 12px;scroll-behavior:smooth}
+.message{max-width:95%;padding:11px 12px;border-radius:11px;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.message.jarvis{align-self:flex-start;border:1px solid rgba(43,177,231,.25);background:rgba(9,48,75,.55);color:#b8eaff}
+.message.user{align-self:flex-end;border:1px solid rgba(62,151,255,.28);background:rgba(20,54,100,.55);color:#f1f8ff}
+.message .sender{display:block;margin-bottom:5px;font-size:8px;letter-spacing:1.7px;color:var(--cyan)}
+.message.user .sender{color:#9fc3ff}
+.composer{display:flex;gap:7px;margin-top:auto}
+.composer input{width:100%;min-width:0;border:1px solid rgba(60,170,225,.3);border-radius:10px;background:rgba(2,13,27,.75);padding:12px;color:#e9faff;font-size:11px}
+.composer button{border:1px solid rgba(68,200,255,.55);border-radius:10px;background:#073a5a;color:#c9f7ff;padding:0 14px;font-size:10px}
+.console-foot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;color:#789bb4;font-size:9px;line-height:1.4}
+.bottombar{padding:13px 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.shortcuts{display:flex;gap:8px;flex-wrap:wrap}
+.shortcut{padding:9px 12px}
+.mic-area{text-align:center;min-width:160px}
+.mic-button{width:58px;height:58px;border-radius:50%;border:1px solid #70edff;background:radial-gradient(circle at 35% 25%,#155f82,#061c37 72%);color:#aef7ff;font-size:22px;box-shadow:0 0 20px rgba(0,194,255,.4),inset 0 0 15px rgba(0,184,255,.2);position:relative}
+.mic-button:after{content:"";position:absolute;inset:-7px;border:1px solid rgba(71,220,255,.25);border-radius:50%;animation:micPulse 2s ease-out infinite}
+.mic-button.active{background:radial-gradient(circle,#0a806f,#062b43);box-shadow:0 0 26px rgba(0,255,210,.65)}
+@keyframes micPulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.mic-label{margin-top:8px;color:var(--cyan);font-size:9px;letter-spacing:1.8px}
+.footer-meta{text-align:right;color:#789bb4;font-size:9px;line-height:1.7}
+.overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(1,7,16,.93);backdrop-filter:blur(14px)}
+.start-card{width:min(460px,100%);padding:34px 26px;text-align:center;border:1px solid rgba(72,203,255,.4);border-radius:20px;background:linear-gradient(145deg,rgba(10,42,69,.95),rgba(3,13,27,.98));box-shadow:0 0 55px rgba(0,155,255,.2)}
+.start-mark{font-size:30px;letter-spacing:7px;color:var(--cyan);text-shadow:0 0 22px #00aaff}
+.start-version{margin-top:8px;color:#8db6d0;font-size:10px;letter-spacing:3px}
+.start-card p{color:#a9c4d8;font-size:12px;line-height:1.7;margin:22px 0}
+.start-btn{border:1px solid #62eaff;border-radius:30px;padding:13px 25px;background:linear-gradient(100deg,#07547b,#143c79);color:#effcff;letter-spacing:2px;box-shadow:0 0 22px rgba(0,174,255,.25)}
+.hidden{display:none!important}
+@media(max-width:1050px){main{grid-template-columns:minmax(190px,.8fr) minmax(280px,1.1fr)}.console{grid-column:1/-1;min-height:380px}.conversation{height:260px}.core-stage{grid-column:2;grid-row:1;min-height:490px}.left-panel{grid-column:1;grid-row:1}.bottombar{grid-template-columns:1fr auto}.footer-meta{display:none}}
+@media(max-width:680px){#app{padding:9px;gap:9px}.topbar{grid-template-columns:1fr auto;padding:11px 13px;min-height:65px}.brand{display:none}.top-right{grid-column:2;grid-row:1}.clock{font-size:20px}.date{font-size:8px}.live-state{font-size:9px}main{display:flex;flex-direction:column;min-height:0}.core-stage{order:0;min-height:360px}.left-panel{order:1}.console{order:2;min-height:380px}.panel{padding:14px}.core-wrap{width:min(75%,300px)}.core-caption{bottom:1%}.bottombar{grid-template-columns:1fr;justify-items:center;padding:13px}.shortcuts{justify-content:center}.mic-area{grid-row:1}.footer-meta{display:block;text-align:center}.conversation{height:270px}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<div id="startScreen">
- <h1>J.A.R.V.I.S</h1>
- <div class="small">PERSONAL AI ASSISTANT · VERSION 3.0</div>
- <button id="startBtn">START JARVIS</button>
- <div class="small">
- Allow microphone permission. Keep this page open and active.
+<div id="startScreen" class="overlay">
+ <div class="start-card">
+  <div class="start-mark">J.A.R.V.I.S</div>
+  <div class="start-version">AI CORE · SYSTEM 4.0</div>
+  <p>Initialize the voice interface. Microphone access is requested only after you press the button. Keep this browser tab open for voice activation.</p>
+  <button class="start-btn" id="startBtn">INITIALIZE SYSTEM</button>
+  <p style="font-size:10px;margin-bottom:0">Wake phrase: <strong>“Hey Jarvis”</strong><br>Browser speech recognition support and microphone permission are required.</p>
  </div>
 </div>
 
 <div id="app">
- <header>
-  <div>
-   <div id="clock" class="brand">00:00:00</div>
-   <div id="date" class="sub"></div>
-  </div>
-  <div style="text-align:center">
-   <div class="brand">J.A.R.V.I.S</div>
-   <div class="sub">PERSONAL AI ASSISTANT</div>
-  </div>
-  <div style="text-align:right">
-   <div class="status" id="systemStatus">● OFFLINE</div>
-   <div class="sub">VOICE SYSTEM</div>
-  </div>
+ <header class="topbar">
+  <div><div id="clock" class="clock">--:--:--</div><div id="date" class="date">Loading date…</div></div>
+  <div class="brand"><div class="brand-name">J.A.R.V.I.S</div><div class="brand-sub eyebrow">PERSONAL ASSISTANT · VERSION 4.0</div></div>
+  <div class="top-right"><div class="live-state"><i class="dot"></i><span id="systemStatus">STANDBY</span></div><div class="date">VOICE INTERFACE</div></div>
  </header>
 
  <main>
-  <section class="panel">
-   <h3>◈ SYSTEM STATUS</h3>
-   <div class="stat"><span>AI CORE</span><span class="good">ONLINE</span></div>
-   <div class="stat"><span>MICROPHONE</span><span id="micStatus">OFF</span></div>
-   <div class="stat"><span>NETWORK</span><span class="good">READY</span></div>
-   <div class="stat"><span>VOICE</span><span class="good">READY</span></div>
-
-   <h3 style="margin-top:20px">QUICK ACCESS</h3>
-   <div class="shortcuts">
-    <button onclick="openSite('youtube')">▶ YouTube</button>
-    <button onclick="openSite('netflix')">NETFLIX</button>
-    <button onclick="openSite('prime')">PRIME VIDEO</button>
-    <button onclick="openSite('google')">GOOGLE</button>
-    <button onclick="openSite('gmail')">GMAIL</button>
-    <button onclick="openSite('wikipedia')">WIKIPEDIA</button>
+  <section class="panel left-panel">
+   <h2 class="panel-heading">◈ SYSTEM OVERVIEW <small>LIVE</small></h2>
+   <div class="status-list">
+    <div class="status-row"><span>AI CORE</span><span class="status-value">ONLINE</span></div>
+    <div class="status-row"><span>MICROPHONE</span><span class="status-value warn" id="micStatus">STANDBY</span></div>
+    <div class="status-row"><span>NETWORK</span><span class="status-value" id="networkStatus">CHECKING</span></div>
+    <div class="status-row"><span>SPEECH OUTPUT</span><span class="status-value" id="speechStatus">CHECKING</span></div>
+    <div class="status-row"><span>AI BACKEND</span><span class="status-value warn">NOT CONNECTED</span></div>
    </div>
+   <div class="section-label">SYSTEM CONTROLS</div>
+   <div class="control-grid">
+    <button class="control primary" id="voiceToggle">◉ ACTIVATE VOICE</button>
+    <button class="control" id="standbyBtn">Ⅱ STANDBY</button>
+    <button class="control" id="muteBtn">♫ MUTE VOICE</button>
+    <button class="control" id="helpBtn">? COMMAND HELP</button>
+   </div>
+   <div class="section-label">CAPABILITY STATUS</div>
+   <div class="note">Browser commands and speech features are available where supported. Natural AI chat and direct phone-setting control need separate integrations and are not active in this build.</div>
   </section>
 
-  <section class="center">
-   <div class="reactor"><div class="core">JARVIS</div></div>
+  <section class="core-stage" id="coreStage" aria-label="Animated JARVIS AI core">
+   <div class="core-wrap">
+    <div class="core-halo"></div>
+    <div class="ring ring-four"></div><div class="ring ring-three"></div><div class="ring ring-two"></div><div class="ring ring-one"></div>
+    <div class="core-orb"><div class="core-text"><strong>JARVIS</strong><span>AI CORE · 4.0</span></div></div>
+   </div>
+   <div class="core-caption"><strong id="coreState">SYSTEM STANDBY</strong><span>NEURAL INTERFACE · HOLOGRAPHIC DISPLAY</span></div>
   </section>
 
-  <section class="panel">
-   <h3>◈ VOICE CONSOLE</h3>
-   <div class="chat" id="chat">
-    <div class="msg jarvis">JARVIS initialized. Awaiting activation, Boss.</div>
+  <section class="panel console">
+   <h2 class="panel-heading">◈ VOICE CONSOLE <small>SESSION LOG</small></h2>
+   <div class="conversation" id="chat" aria-live="polite">
+    <div class="message jarvis"><span class="sender">JARVIS · SYSTEM</span>JARVIS 4.0 interface initialized. Press Initialize System, then say “Hey Jarvis”.</div>
    </div>
+   <form class="composer" id="commandForm">
+    <input id="commandInput" type="text" autocomplete="off" placeholder="Type a supported command…" aria-label="Type a command">
+    <button type="submit">SEND</button>
+   </form>
+   <div class="console-foot"><span id="listenText">VOICE SYSTEM STANDBY</span><span>LOCAL BROWSER COMMANDS</span></div>
   </section>
  </main>
 
- <footer>
-  <button class="mic" aria-label="Microphone">🎙</button>
-  <div id="listenText">VOICE SYSTEM STANDBY</div>
-  <div class="sub">SAY "HEY JARVIS" TO ACTIVATE</div>
+ <footer class="bottombar">
+  <div class="shortcuts">
+   <button class="shortcut" data-site="youtube">▶ YouTube</button>
+   <button class="shortcut" data-site="google">⌕ Google</button>
+   <button class="shortcut" data-site="netflix">Netflix</button>
+   <button class="shortcut" data-site="prime">Prime Video</button>
+   <button class="shortcut" data-site="gmail">Gmail</button>
+   <button class="shortcut" data-site="wikipedia">Wikipedia</button>
+  </div>
+  <div class="mic-area"><button class="mic-button" id="micButton" aria-label="Start or stop microphone">🎙</button><div class="mic-label" id="micLabel">MICROPHONE STANDBY</div></div>
+  <div class="footer-meta"><div>J.A.R.V.I.S 4.0 · BROWSER MODE</div><div id="browserInfo">VOICE SUPPORT CHECKING</div></div>
  </footer>
 </div>
 
 <script>
-const SpeechRecognition =
- window.SpeechRecognition || window.webkitSpeechRecognition;
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let shouldListen = false;
+let listening = false;
+let awake = false;
+let speaking = false;
+let muted = false;
+let restartTimer = null;
+let restartCount = 0;
+const chat = $("chat");
+const sites = {
+ youtube:"https://www.youtube.com/",
+ google:"https://www.google.com/",
+ netflix:"https://www.netflix.com/",
+ prime:"https://www.primevideo.com/",
+ gmail:"https://mail.google.com/",
+ wikipedia:"https://www.wikipedia.org/"
+};
 
-let recognition;
-let listening=false;
-let awake=false;
-let shouldListen=false;
-let restartTimer=null;
-
-const chat=document.getElementById("chat");
-const listenText=document.getElementById("listenText");
-const micStatus=document.getElementById("micStatus");
-const systemStatus=document.getElementById("systemStatus");
-
-function updateClock(){
- const now=new Date();
- document.getElementById("clock").textContent=
-  now.toLocaleTimeString("en-GB");
- document.getElementById("date").textContent=
-  now.toDateString();
+function clockTick(){
+ const now = new Date();
+ $("clock").textContent = now.toLocaleTimeString("en-GB");
+ $("date").textContent = now.toLocaleDateString("en-GB",{weekday:"long",day:"2-digit",month:"long",year:"numeric"});
 }
-setInterval(updateClock,1000);
-updateClock();
+clockTick();
+setInterval(clockTick,1000);
 
 function addMessage(text,who="jarvis"){
- const div=document.createElement("div");
- div.className="msg "+who;
- div.textContent=text;
- chat.appendChild(div);
+ const item=document.createElement("div");
+ item.className="message "+who;
+ const sender=document.createElement("span");
+ sender.className="sender";
+ sender.textContent=who==="user"?"YOU":"JARVIS";
+ item.append(sender,document.createTextNode(text));
+ chat.appendChild(item);
  chat.scrollTop=chat.scrollHeight;
 }
-
+function setState(label){
+ $("coreState").textContent=label;
+ $("systemStatus").textContent=label;
+}
+function setMicState(active,label){
+ $("micButton").classList.toggle("active",active);
+ $("coreStage").classList.toggle("listening",active);
+ $("micLabel").textContent=label;
+ $("micStatus").textContent=active?"LISTENING":"STANDBY";
+ $("micStatus").classList.toggle("warn",!active);
+}
 function speak(text){
  addMessage(text,"jarvis");
- if(!("speechSynthesis" in window)) return;
-
- speechSynthesis.cancel();
+ if(muted || !("speechSynthesis" in window)){return;}
+ window.speechSynthesis.cancel();
+ speaking=true;
+ if(recognition && listening){
+  try{recognition.stop();}catch(e){}
+ }
  const utterance=new SpeechSynthesisUtterance(text);
  utterance.lang="en-GB";
  utterance.rate=.92;
- utterance.pitch=.85;
-
- const voices=speechSynthesis.getVoices();
- const british=voices.find(v=>
-  v.lang && v.lang.toLowerCase().startsWith("en-gb")
- );
- if(british) utterance.voice=british;
- speechSynthesis.speak(utterance);
+ utterance.pitch=.82;
+ const voices=window.speechSynthesis.getVoices();
+ const preferred=voices.find(v=>/en[-_]gb/i.test(v.lang)&&/male|daniel|george|ryan|arthur/i.test(v.name))
+  ||voices.find(v=>/en[-_]gb/i.test(v.lang))
+  ||voices.find(v=>/en[-_]in/i.test(v.lang))
+  ||voices.find(v=>/^en/i.test(v.lang));
+ if(preferred) utterance.voice=preferred;
+ utterance.onend=()=>{speaking=false;if(shouldListen) scheduleRestart(650);};
+ utterance.onerror=()=>{speaking=false;if(shouldListen) scheduleRestart(650);};
+ window.speechSynthesis.speak(utterance);
 }
-
-const sites={
- youtube:"https://www.youtube.com",
- netflix:"https://www.netflix.com",
- prime:"https://www.primevideo.com",
- google:"https://www.google.com",
- gmail:"https://mail.google.com",
- wikipedia:"https://www.wikipedia.org"
-};
-
 function openSite(name){
- if(!sites[name]) return;
- window.open(sites[name],"_blank");
+ const url=sites[name];
+ if(!url)return;
+ const tab=window.open(url,"_blank","noopener,noreferrer");
+ if(!tab){speak("Your browser blocked the new tab. Please allow pop-ups for this site.");return;}
  speak("Opening "+name+", Boss.");
 }
-
-function processCommand(text){
- const c=text.toLowerCase().trim();
- addMessage(text,"user");
-
- if(c.includes("go to sleep") || c.includes("sleep jarvis")){
-  awake=false;
-  speak("Entering standby mode, Boss.");
-  listenText.textContent='SAY "HEY JARVIS" TO ACTIVATE';
-  return;
- }
-
- if(c.includes("open youtube")) return openSite("youtube");
- if(c.includes("open netflix")) return openSite("netflix");
- if(c.includes("open prime")) return openSite("prime");
- if(c.includes("open google")) return openSite("google");
- if(c.includes("open gmail")) return openSite("gmail");
- if(c.includes("open wikipedia")) return openSite("wikipedia");
-
- if(c.includes("what time") || c.includes("tell me the time")){
-  speak("The time is "+new Date().toLocaleTimeString("en-GB")+", Boss.");
-  return;
- }
-
- if(c.includes("what is the date") || c.includes("today's date")){
-  speak("Today is "+new Date().toDateString()+", Boss.");
-  return;
- }
-
- if(c.includes("who are you")){
-  speak("I am JARVIS, your personal voice assistant. Always at your service, Boss.");
-  return;
- }
-
- if(c.includes("hello") || c.includes("how are you")){
-  speak("All systems are running smoothly, Boss. How may I help?");
-  return;
- }
-
- if(c.includes("help") || c.includes("what can you do")){
-  speak("I can open supported websites and tell you the time and date. More features can be integrated later.");
-  return;
- }
-
- speak("I heard you, Boss, but that command is not available yet.");
+function searchWeb(query){
+ const q=query.trim();
+ if(!q)return;
+ window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank","noopener,noreferrer");
+ speak("Searching the web for "+q+", Boss.");
 }
-
-function handleSpeech(text){
- const c=text.toLowerCase();
-
+function processCommand(raw){
+ const text=raw.trim();
+ if(!text)return;
+ addMessage(text,"user");
+ const c=text.toLowerCase().replace(/[.!?]/g,"").trim();
+ if(/^(hey\s+)?jarvis$/.test(c)){awake=true;speak("Yes, Boss?");return;}
+ if(c.includes("go to sleep")||c.includes("sleep jarvis")||c==="standby"){
+  awake=false;speak("Entering standby mode. Say Hey Jarvis when you need me.");setState("STANDBY");return;
+ }
+ if(c==="mute voice"||c==="mute yourself"){muted=true;addMessage("Voice output muted. Use Unmute Voice to restore spoken responses.");$("muteBtn").textContent="♫ UNMUTE VOICE";return;}
+ if(c==="unmute voice"||c==="speak again"){muted=false;speak("Voice output restored, Boss.");$("muteBtn").textContent="♫ MUTE VOICE";return;}
+ const openMatch=c.match(/^(?:please\s+)?open\s+(youtube|google|netflix|prime(?:\s+video)?|gmail|wikipedia)$/);
+ if(openMatch){const name=openMatch[1].replace(/\s+/g,"");return openSite(name==="primevideo"?"prime":name);}
+ const searchMatch=c.match(/^(?:search(?:\s+for)?|google)\s+(.+)$/);
+ if(searchMatch)return searchWeb(searchMatch[1]);
+ if(c.includes("what time")||c==="tell me the time"||c==="time"){
+  return speak("The time is "+new Date().toLocaleTimeString("en-GB")+", Boss.");
+ }
+ if(c.includes("what is the date")||c.includes("today's date")||c==="date"||c==="what day is it"){
+  return speak("Today is "+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+", Boss.");
+ }
+ if(c.includes("who are you"))return speak("I am JARVIS 4.0, a browser-based personal assistant interface. I can respond to supported voice commands and open selected websites.");
+ if(c.includes("how are you")||c==="hello"||c==="hi")return speak("All available browser systems are operational, Boss. How may I assist?");
+ if(c.includes("network status")||c.includes("are you online"))return speak(navigator.onLine?"Network connection is available, Boss.":"The browser reports that you are offline, Boss.");
+ if(c.includes("help")||c.includes("what can you do"))return showHelp();
+ speak("I can handle supported browser commands, Boss. Natural AI conversation is not connected yet.");
+}
+function showHelp(){
+ const help="Available commands: open YouTube, Google, Netflix, Prime Video, Gmail or Wikipedia; search for followed by a topic; tell me the time; what is the date; who are you; network status; mute voice; unmute voice; and go to sleep.";
+ speak(help);
+}
+function handleRecognizedSpeech(transcript){
+ const text=transcript.trim();
+ if(!text)return;
+ const lower=text.toLowerCase();
  if(!awake){
-  if(c.includes("hey jarvis") ||
-     c.includes("jarvis wake up") ||
-     c.includes("hello jarvis")){
+  if(lower.includes("hey jarvis")||lower.includes("hello jarvis")||lower.includes("jarvis wake up")){
    awake=true;
-   listenText.textContent="JARVIS ACTIVE · LISTENING";
+   setState("JARVIS ACTIVE");
+   $("listenText").textContent="JARVIS ACTIVE · LISTENING";
    speak("Yes, Boss?");
   }
   return;
  }
-
- const cleaned=text
-  .replace(/hey jarvis/ig,"")
-  .replace(/jarvis/ig,"")
-  .trim();
-
- if(cleaned) processCommand(cleaned);
+ const cleaned=text.replace(/hey\s+jarvis/ig,"").replace(/hello\s+jarvis/ig,"").replace(/jarvis/ig,"").trim();
+ if(cleaned)processCommand(cleaned);
 }
-
+function scheduleRestart(delay=700){
+ clearTimeout(restartTimer);
+ if(!shouldListen||speaking)return;
+ restartTimer=setTimeout(()=>{
+  if(!shouldListen||speaking||!recognition)return;
+  try{recognition.start();}catch(e){}
+ },delay);
+}
 function startListening(){
  if(!SpeechRecognition){
-  listenText.textContent="VOICE RECOGNITION NOT SUPPORTED";
-  speak("Voice recognition is not supported in this browser. Please try another supported browser.");
+  $("listenText").textContent="VOICE RECOGNITION NOT SUPPORTED";
+  $("browserInfo").textContent="SPEECH INPUT UNSUPPORTED";
+  setState("VOICE UNSUPPORTED");
+  addMessage("This browser does not provide the Web Speech recognition API. Try a supported browser and keep this tab open.");
   return;
  }
-
- if(listening) return;
-
+ if(listening||shouldListen)return;
+ shouldListen=true;
+ restartCount=0;
  recognition=new SpeechRecognition();
  recognition.lang="en-IN";
  recognition.continuous=true;
  recognition.interimResults=false;
-
+ recognition.maxAlternatives=1;
  recognition.onstart=()=>{
   listening=true;
-  micStatus.textContent="READY";
-  micStatus.className="good";
-  systemStatus.textContent="● SYSTEM ONLINE";
-  listenText.textContent='SAY "HEY JARVIS"';
+  setMicState(true,"MICROPHONE ACTIVE");
+  $("listenText").textContent=awake?"JARVIS ACTIVE · LISTENING":"SAY “HEY JARVIS”";
+  setState(awake?"JARVIS ACTIVE":"VOICE READY");
  };
-
  recognition.onresult=(event)=>{
-  const result=event.results[event.results.length-1];
-  if(result.isFinal){
-   handleSpeech(result[0].transcript);
+  for(let i=event.resultIndex;i<event.results.length;i++){
+   if(event.results[i].isFinal)handleRecognizedSpeech(event.results[i][0].transcript);
   }
  };
-
  recognition.onerror=(event)=>{
-  if(event.error==="not-allowed" ||
-     event.error==="service-not-allowed"){
-   shouldListen=false;
-   listenText.textContent="MICROPHONE PERMISSION DENIED";
-   micStatus.textContent="BLOCKED";
-   systemStatus.textContent="● MICROPHONE ERROR";
+  if(event.error==="not-allowed"||event.error==="service-not-allowed"){
+   shouldListen=false;listening=false;setMicState(false,"MICROPHONE PERMISSION DENIED");setState("MIC PERMISSION ERROR");
+   $("listenText").textContent="ALLOW MICROPHONE ACCESS IN BROWSER SETTINGS";
   }else if(event.error==="audio-capture"){
-   listenText.textContent="MICROPHONE NOT FOUND";
+   $("listenText").textContent="NO MICROPHONE DETECTED";
+  }else if(event.error==="network"){
+   $("listenText").textContent="SPEECH SERVICE NETWORK ERROR";
+  }else if(event.error!=="no-speech"&&event.error!=="aborted"){
+   $("listenText").textContent="VOICE INPUT INTERRUPTED";
   }
  };
-
  recognition.onend=()=>{
   listening=false;
-  if(shouldListen){
-   clearTimeout(restartTimer);
-   restartTimer=setTimeout(()=>{
-    if(shouldListen) {
-     try{recognition.start()}catch(e){}
-    }
-   },900);
-  }else{
-   micStatus.textContent="OFF";
-   systemStatus.textContent="● OFFLINE";
+  if(shouldListen&&!speaking){
+   restartCount++;
+   scheduleRestart(Math.min(700+restartCount*120,1800));
+  }else if(!shouldListen){
+   setMicState(false,"MICROPHONE STANDBY");
+   setState("STANDBY");
   }
  };
-
- try{
-  recognition.start();
- }catch(e){
-  listenText.textContent="PLEASE TRY STARTING AGAIN";
- }
+ try{recognition.start();}
+ catch(error){shouldListen=false;setMicState(false,"VOICE START FAILED");$("listenText").textContent="TAP ACTIVATE VOICE TO TRY AGAIN";}
 }
-
-document.getElementById("startBtn").addEventListener("click",()=>{
- shouldListen=true;
- document.getElementById("startScreen").style.display="none";
+function stopListening(){
+ shouldListen=false;awake=false;clearTimeout(restartTimer);
+ if(recognition){try{recognition.stop();}catch(e){}}
+ if(window.speechSynthesis)window.speechSynthesis.cancel();
+ speaking=false;listening=false;
+ setMicState(false,"MICROPHONE STANDBY");
+ $("listenText").textContent="VOICE SYSTEM STANDBY · SAY “HEY JARVIS” AFTER ACTIVATION";
+ setState("STANDBY");
+}
+function activate(){
+ if(!window.isSecureContext){
+  addMessage("Microphone access usually requires HTTPS or localhost. Open this GitHub Pages site over HTTPS.");
+ }
+ $("startScreen").classList.add("hidden");
  startListening();
+}
+$("startBtn").addEventListener("click",activate);
+$("voiceToggle").addEventListener("click",()=>{
+ if(shouldListen){stopListening();$("voiceToggle").textContent="◉ ACTIVATE VOICE";}
+ else{startListening();$("voiceToggle").textContent="◉ VOICE ACTIVE";}
 });
-
-window.addEventListener("beforeunload",()=>{
- shouldListen=false;
- clearTimeout(restartTimer);
- if(recognition) recognition.stop();
+$("micButton").addEventListener("click",()=>{
+ if(shouldListen){stopListening();$("voiceToggle").textContent="◉ ACTIVATE VOICE";}
+ else{startListening();$("voiceToggle").textContent="◉ VOICE ACTIVE";}
 });
+$("standbyBtn").addEventListener("click",()=>{stopListening();$("voiceToggle").textContent="◉ ACTIVATE VOICE";});
+$("muteBtn").addEventListener("click",()=>{
+ muted=!muted;
+ $("muteBtn").textContent=muted?"♫ UNMUTE VOICE":"♫ MUTE VOICE";
+ if(!muted)speak("Voice output restored, Boss.");
+ else addMessage("Voice output muted. Text responses will remain visible.");
+});
+$("helpBtn").addEventListener("click",showHelp);
+$("commandForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const input=$("commandInput");
+ const value=input.value;
+ input.value="";
+ processCommand(value);
+});
+document.querySelectorAll("[data-site]").forEach(button=>{
+ button.addEventListener("click",()=>openSite(button.dataset.site));
+});
+window.addEventListener("online",()=>{$("networkStatus").textContent="ONLINE";});
+window.addEventListener("offline",()=>{$("networkStatus").textContent="OFFLINE";$("networkStatus").classList.add("warn");});
+$("networkStatus").textContent=navigator.onLine?"ONLINE":"OFFLINE";
+$("networkStatus").classList.toggle("warn",!navigator.onLine);
+$("speechStatus").textContent=("speechSynthesis" in window)?"AVAILABLE":"UNSUPPORTED";
+$("speechStatus").classList.toggle("warn",!("speechSynthesis" in window));
+$("browserInfo").textContent=SpeechRecognition?"SPEECH INPUT AVAILABLE":"SPEECH INPUT UNSUPPORTED";
+if("speechSynthesis" in window)window.speechSynthesis.getVoices();
+window.addEventListener("beforeunload",()=>{shouldListen=false;clearTimeout(restartTimer);if(recognition){try{recognition.stop();}catch(e){}}});
+})();
 </script>
 </body>
 </html>
