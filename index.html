@@ -97,6 +97,19 @@ main{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(330px,1.35fr)
 .start-card p{color:#a9c4d8;font-size:12px;line-height:1.7;margin:22px 0}
 .start-btn{border:1px solid #62eaff;border-radius:30px;padding:13px 25px;background:linear-gradient(100deg,#07547b,#143c79);color:#effcff;letter-spacing:2px;box-shadow:0 0 22px rgba(0,174,255,.25)}
 .hidden{display:none!important}
+
+.memory-vault{margin-top:15px;padding:12px;border:1px solid rgba(55,190,255,.22);border-radius:12px;background:rgba(3,17,33,.5)}
+.memory-vault h3{margin:0 0 9px;color:var(--cyan);font-size:10px;letter-spacing:1.7px}
+.memory-vault p{margin:0 0 9px;color:#86a9c4;font-size:9px;line-height:1.5}
+.memory-entry{display:flex;gap:6px}
+.memory-entry input{min-width:0;width:100%;padding:9px;border:1px solid rgba(60,170,225,.3);border-radius:8px;background:rgba(2,13,27,.75);color:#e9faff;font-size:10px}
+.memory-entry button,.memory-actions button,.memory-delete{border:1px solid rgba(53,178,240,.34);border-radius:8px;background:#073a5a;color:#c9f7ff;padding:8px;font-size:9px}
+.memory-list{display:grid;gap:6px;margin-top:9px}
+.memory-item{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px;border:1px solid rgba(55,190,255,.15);border-radius:8px;color:#b8d9eb;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.memory-delete{flex-shrink:0;padding:4px 7px}
+.memory-actions{display:flex;justify-content:flex-end;margin-top:8px}
+.memory-empty{color:#789bb4;font-size:9px;padding:6px 0}
+
 @media(max-width:1050px){main{grid-template-columns:minmax(190px,.8fr) minmax(280px,1.1fr)}.console{grid-column:1/-1;min-height:380px}.conversation{height:260px}.core-stage{grid-column:2;grid-row:1;min-height:490px}.left-panel{grid-column:1;grid-row:1}.bottombar{grid-template-columns:1fr auto}.footer-meta{display:none}}
 @media(max-width:680px){#app{padding:9px;gap:9px}.topbar{grid-template-columns:1fr auto;padding:11px 13px;min-height:65px}.brand{display:none}.top-right{grid-column:2;grid-row:1}.clock{font-size:20px}.date{font-size:8px}.live-state{font-size:9px}main{display:flex;flex-direction:column;min-height:0}.core-stage{order:0;min-height:360px}.left-panel{order:1}.console{order:2;min-height:380px}.panel{padding:14px}.core-wrap{width:min(75%,300px)}.core-caption{bottom:1%}.bottombar{grid-template-columns:1fr;justify-items:center;padding:13px}.shortcuts{justify-content:center}.mic-area{grid-row:1}.footer-meta{display:block;text-align:center}.conversation{height:270px}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
@@ -139,6 +152,17 @@ main{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(330px,1.35fr)
    </div>
    <div class="section-label">CAPABILITY STATUS</div>
    <div class="note">Browser commands and speech features are available where supported. Natural AI chat and direct phone-setting control need separate integrations and are not active in this build.</div>
+
+   <section class="memory-vault" aria-label="Local memory vault">
+    <h3>◈ MEMORY VAULT</h3>
+    <p>Save non-sensitive notes on this browser only. These notes do not sync to your other devices.</p>
+    <form class="memory-entry" id="memoryForm">
+     <input id="memoryInput" maxlength="240" autocomplete="off" placeholder="Add a note or reminder…" aria-label="Memory note">
+     <button type="submit">SAVE</button>
+    </form>
+    <div class="memory-list" id="memoryList" aria-live="polite"></div>
+    <div class="memory-actions"><button type="button" id="clearMemoryBtn">CLEAR ALL</button></div>
+   </section>
   </section>
 
   <section class="core-stage" id="coreStage" aria-label="Animated JARVIS AI core">
@@ -416,6 +440,65 @@ document.querySelectorAll("[data-site]").forEach(button=>{
 });
 window.addEventListener("online",()=>{$("networkStatus").textContent="ONLINE";});
 window.addEventListener("offline",()=>{$("networkStatus").textContent="OFFLINE";$("networkStatus").classList.add("warn");});
+
+const MEMORY_KEY = "jarvis_local_memory_v1";
+function readMemories(){
+ try{
+  const value=JSON.parse(localStorage.getItem(MEMORY_KEY)||"[]");
+  return Array.isArray(value)?value.filter(item=>item&&typeof item.id==="string"&&typeof item.text==="string").slice(0,30):[];
+ }catch(error){return [];}
+}
+function writeMemories(items){
+ try{localStorage.setItem(MEMORY_KEY,JSON.stringify(items.slice(0,30)));return true;}
+ catch(error){addMessage("Memory storage is unavailable in this browser.");return false;}
+}
+function renderMemories(){
+ const list=$("memoryList");
+ list.replaceChildren();
+ const items=readMemories();
+ if(!items.length){
+  const empty=document.createElement("div");
+  empty.className="memory-empty";
+  empty.textContent="No saved notes yet.";
+  list.appendChild(empty);
+  return;
+ }
+ items.forEach(item=>{
+  const row=document.createElement("div");
+  row.className="memory-item";
+  const note=document.createElement("span");
+  note.textContent=item.text;
+  const remove=document.createElement("button");
+  remove.type="button";
+  remove.className="memory-delete";
+  remove.textContent="DELETE";
+  remove.setAttribute("aria-label","Delete saved note");
+  remove.addEventListener("click",()=>{
+   writeMemories(readMemories().filter(entry=>entry.id!==item.id));
+   renderMemories();
+  });
+  row.append(note,remove);
+  list.appendChild(row);
+ });
+}
+$("memoryForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const input=$("memoryInput");
+ const text=input.value.trim();
+ if(!text)return;
+ const items=readMemories();
+ items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),text});
+ if(writeMemories(items)){input.value="";renderMemories();addMessage("Note saved in this browser's local Memory Vault.");}
+});
+$("clearMemoryBtn").addEventListener("click",()=>{
+ if(!readMemories().length)return;
+ if(window.confirm("Clear all notes saved in this browser?")){
+  try{localStorage.removeItem(MEMORY_KEY);renderMemories();addMessage("Local Memory Vault cleared.");}
+  catch(error){addMessage("Could not clear local memory in this browser.");}
+ }
+});
+renderMemories();
+
 $("networkStatus").textContent=navigator.onLine?"ONLINE":"OFFLINE";
 $("networkStatus").classList.toggle("warn",!navigator.onLine);
 $("speechStatus").textContent=("speechSynthesis" in window)?"AVAILABLE":"UNSUPPORTED";
