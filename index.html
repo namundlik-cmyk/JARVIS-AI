@@ -152,6 +152,49 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;backg
 @media(max-width:1050px){.core-stage{min-height:490px}}
 @media(max-width:680px){.core-stage{min-height:340px}.panel{border-radius:5px}.topbar{border-radius:5px}}
 
+
+/* JARVIS 5.0 — rebuilt command deck */
+:root{--bg:#020817;--panel:rgba(5,20,43,.78);--line:rgba(49,173,255,.34);--cyan:#72eaff;--blue:#168cff;--muted:#82a9c8;--green:#55bfff}
+body{background:radial-gradient(ellipse at 50% 44%,#0b3158 0%,#06172d 38%,#020714 78%);font-family:"Segoe UI",Inter,system-ui,sans-serif}
+body:before{opacity:.42;background-image:linear-gradient(rgba(64,172,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(64,172,255,.055) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 95%)}
+#app{max-width:1800px;padding:16px 20px;gap:12px}
+.topbar{border-radius:3px;min-height:70px;background:linear-gradient(100deg,rgba(4,18,39,.97),rgba(7,35,65,.88),rgba(4,18,39,.97));border-color:rgba(79,194,255,.48);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.brand-name{letter-spacing:8px;text-shadow:0 0 18px #168cff}
+.brand-sub{letter-spacing:3px}
+main{grid-template-columns:minmax(225px,.82fr) minmax(360px,1.34fr) minmax(270px,.94fr) minmax(230px,.78fr);gap:11px;min-height:680px}
+.panel,.bottombar{border-radius:3px;background:linear-gradient(155deg,rgba(7,29,55,.94),rgba(2,12,28,.94));border:1px solid rgba(62,177,255,.34);box-shadow:0 0 28px rgba(0,116,255,.12),inset 0 0 30px rgba(20,130,220,.055)}
+.panel{padding:15px;position:relative}
+.panel:after{content:"";position:absolute;right:0;top:0;width:38px;height:38px;border-top:2px solid #58dfff;border-right:2px solid #58dfff;opacity:.72;pointer-events:none}
+.panel-heading{font-size:10px;letter-spacing:2.2px}
+.left-panel{grid-column:auto;grid-row:auto}
+.core-stage{grid-column:auto;grid-row:auto;min-height:620px;position:relative;overflow:hidden;border:1px solid rgba(49,174,255,.25);background:radial-gradient(ellipse at 50% 48%,rgba(0,117,221,.16),rgba(2,12,29,.12) 55%,transparent 75%)}
+.core-stage:before{content:"";position:absolute;inset:8px;border:1px solid rgba(74,190,255,.12);background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(55,174,255,.055) 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(55,174,255,.055) 40px);clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%);pointer-events:none}
+.core-wrap{width:min(86%,460px);z-index:1}
+.core-orb{width:43%;background:radial-gradient(circle at 35% 27%,#efffff 0%,#7beaff 4%,#1c9fe8 17%,#07508c 42%,#031d3c 72%,#010915 100%);box-shadow:0 0 30px #1bcfff,0 0 110px rgba(0,145,255,.82),inset -14px -16px 32px rgba(0,0,0,.65),inset 7px 8px 24px rgba(205,255,255,.48)}
+.core-caption{z-index:2;bottom:5%}
+.console{grid-column:auto;grid-row:auto;min-height:620px;border-top:1px solid rgba(67,196,255,.52)}
+.conversation{background:rgba(1,9,22,.58);border:1px solid rgba(67,173,255,.16)}
+.composer input,.memory-entry input{background:rgba(1,10,24,.9);border-color:rgba(71,180,255,.35)}
+.control,.shortcut,.mic-button,.start-btn{border-radius:2px}
+.telemetry-panel{display:flex;flex-direction:column;gap:5px}
+.telemetry-readout{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.telemetry-big{padding:12px 8px;border:1px solid rgba(69,182,255,.25);background:rgba(0,111,210,.08);display:flex;flex-direction:column;gap:5px}
+.telemetry-big span{font-size:23px;font-weight:300;color:#b5f5ff;text-shadow:0 0 14px #168cff;font-variant-numeric:tabular-nums}
+.telemetry-big small{font-size:8px;letter-spacing:1.2px;color:#80a9c8}
+.diag-row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid rgba(71,168,235,.13);font-size:9px;letter-spacing:1px;color:#9abbd3}
+.diag-row b{font-size:9px;color:#67dfff;font-weight:600}
+.diag-row .diag-warn{color:#f0bf73}
+.activity-feed{display:grid;gap:0}
+.activity-feed>div{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(71,168,235,.13);font-size:9px;color:#a9c8df}
+.activity-feed i{width:5px;height:5px;border-radius:50%;background:#52dfff;box-shadow:0 0 8px #1baaff}
+.activity-feed time{font-size:8px;color:#6389a8}
+.telemetry-note{margin-top:auto;padding:10px;border-left:2px solid #258cff;background:rgba(0,112,220,.08);font-size:9px;line-height:1.6;color:#87abc7}
+.bottombar{border-radius:3px}
+@media(max-width:1320px){main{grid-template-columns:minmax(210px,.8fr) minmax(320px,1.2fr) minmax(250px,.9fr)}.telemetry-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start}.telemetry-panel>.panel-heading,.telemetry-note{grid-column:1/-1}.telemetry-readout{grid-column:1}.telemetry-panel .section-label:nth-of-type(1){grid-column:2;grid-row:1}.diag-row{grid-column:2}.telemetry-panel .section-label:nth-of-type(2){grid-column:3;grid-row:1}.activity-feed{grid-column:3;grid-row:2/ span 5}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.telemetry-panel{grid-column:1/-1}.console{grid-column:1/-1;min-height:420px}.core-stage{min-height:510px}.left-panel{grid-column:1;grid-row:1}}
+@media(max-width:680px){#app{padding:8px;gap:8px}.topbar{clip-path:none}.core-stage{min-height:390px;order:0}.left-panel{order:1}.console{order:2;min-height:390px}.telemetry-panel{order:3;display:flex}.core-wrap{width:min(78%,320px)}.bottombar{order:4}.telemetry-readout{width:100%}.panel{padding:13px}}
+@media(prefers-reduced-motion:reduce){.core-orb,.ring,.core-halo{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -499,7 +542,20 @@ function saveMemoryFromVoice(note){
  if(!value){speak("Please tell me what to remember.");return;}
  const items=readMemories();
  items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),text:value});
- if(writeMemories(items)){renderMemories();speak("Saved to your local Memory Vault: "+value);}
+ if(writeMemories(items)){renderMemories();
+
+const jarvisSessionStart=Date.now();
+setInterval(()=>{
+ const elapsed=Math.floor((Date.now()-jarvisSessionStart)/1000);
+ const up=document.getElementById("uptimeValue");
+ if(up)up.textContent=String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0");
+ const battery=document.getElementById("batteryValue");
+ if(battery&&navigator.getBattery){navigator.getBattery().then(b=>{battery.textContent=Math.round(b.level*100)+"%";}).catch(()=>{battery.textContent="N/A";});}
+ const voice=document.getElementById("diagVoice");
+ if(voice){const active=document.getElementById("micStatus");voice.textContent=active&&active.textContent.includes("ACTIVE")?"ACTIVE":"STANDBY";}
+ const net=document.getElementById("diagNetwork");if(net)net.textContent=navigator.onLine?"ONLINE":"OFFLINE";
+},1000);
+speak("Saved to your local Memory Vault: "+value);}
 }
 function renderMemories(){
  const list=$("memoryList");
