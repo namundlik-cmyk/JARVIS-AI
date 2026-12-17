@@ -267,7 +267,20 @@ main{grid-template-columns:minmax(225px,.82fr) minmax(360px,1.34fr) minmax(270px
    </form>
    <div class="console-foot"><span id="listenText">VOICE SYSTEM STANDBY</span><span>LOCAL BROWSER COMMANDS</span></div>
   </section>
- </main>
+ 
+  <aside class="panel telemetry-panel" aria-label="JARVIS telemetry">
+   <h2 class="panel-heading">◈ LIVE TELEMETRY <small>LOCAL</small></h2>
+   <div class="telemetry-readout"><div class="telemetry-big"><span id="uptimeValue">00:00</span><small>SESSION UPTIME</small></div><div class="telemetry-big"><span id="batteryValue">—</span><small>DEVICE BATTERY</small></div></div>
+   <div class="section-label">CORE DIAGNOSTICS</div>
+   <div class="diag-row"><span>VOICE ENGINE</span><b id="diagVoice">STANDBY</b></div>
+   <div class="diag-row"><span>NETWORK LINK</span><b id="diagNetwork">CHECKING</b></div>
+   <div class="diag-row"><span>MEMORY STORE</span><b>LOCAL</b></div>
+   <div class="diag-row"><span>AI CONNECTION</span><b class="diag-warn">OFFLINE</b></div>
+   <div class="section-label">MISSION ACTIVITY</div>
+   <div class="activity-feed"><div><i></i><span>Interface loaded</span><time>NOW</time></div><div><i></i><span>Local systems ready</span><time>NOW</time></div><div><i></i><span>Awaiting user command</span><time>—</time></div></div>
+   <div class="telemetry-note">AI brain and cross-device cloud sync are not connected yet.</div>
+  </aside>
+</main>
 
  <footer class="bottombar">
   <div class="shortcuts">
