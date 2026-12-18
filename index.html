@@ -1,178 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030914">
-<title>J.A.R.V.I.S 5.0 — Holographic Interface</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061426">
+<title>J.A.R.V.I.S 5.0 — Command Center</title>
 <style>
-:root{--cyan:#62eaff;--blue:#159bd0;--line:#1a6685;--muted:#6c9caf;--glass:rgba(5,25,43,.78)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#020812;color:#d8f8ff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(27,156,204,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(27,156,204,.055) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at center,#000 15%,transparent 85%)}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(0,127,190,.16),transparent 55%)}
-header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid #16445a;background:rgba(2,12,23,.88);position:relative;z-index:2}
-.brand{font-size:19px;letter-spacing:6px;color:var(--cyan);font-weight:700}.brand span{color:#e9fbff}
-.header-right{display:flex;gap:22px;align-items:center;font-size:10px;letter-spacing:2px;color:#81b8ca}.online{color:#66ffc9}
-.layout{max-width:1500px;margin:auto;padding:22px 3vw 30px;display:grid;grid-template-columns:185px minmax(300px,1fr) 300px;gap:18px;position:relative;z-index:1}
-.rail,.module,.console{border:1px solid rgba(54,179,218,.35);background:var(--glass);backdrop-filter:blur(12px);box-shadow:0 0 25px rgba(0,160,220,.06)}
-.rail{padding:18px 14px;min-height:650px;display:flex;flex-direction:column;gap:12px}
-.rail-title,.eyebrow{font-size:9px;letter-spacing:2.5px;color:#65cbe8}
-.navitem{padding:13px 10px;border-left:2px solid transparent;color:#8bb9c9;font-size:11px;letter-spacing:1px}
-.navitem.active{border-color:var(--cyan);background:linear-gradient(90deg,rgba(25,164,211,.2),transparent);color:#e3fbff}
-.rail-bottom{margin-top:auto;border-top:1px solid #17475b;padding-top:15px;font-size:10px;line-height:2;color:#6999ac}
-.stage{min-width:0}
-.stage-head{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px}
-.stage-head h1{font-size:14px;font-weight:400;letter-spacing:4px;margin:0;color:#c9f6ff}
-.stage-head small{color:#6ba4b9;font-size:10px;letter-spacing:1px}
-.core-frame{min-height:435px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(54,179,218,.24);background:radial-gradient(ellipse at center,rgba(0,123,183,.18),rgba(2,12,24,.35) 48%,rgba(1,8,16,.7))}
-.core-frame:before,.core-frame:after{content:"";position:absolute;width:min(72vw,440px);aspect-ratio:1;border:1px solid rgba(67,208,244,.35);border-radius:50%;transform:rotateX(67deg);box-shadow:0 0 24px rgba(27,193,239,.1),inset 0 0 25px rgba(27,193,239,.08)}
-.core-frame:after{width:min(62vw,360px);transform:rotateX(67deg) rotateZ(38deg);border-style:dashed;animation:orbit 32s linear infinite}
-.orbit{position:absolute;width:275px;height:275px;border:1px solid rgba(63,216,255,.7);border-radius:50%;box-shadow:0 0 18px rgba(0,190,255,.22),inset 0 0 18px rgba(0,190,255,.12);animation:orbit 18s linear infinite}
-.orbit:before,.orbit:after{content:"";position:absolute;inset:17px;border:1px dashed rgba(86,219,255,.65);border-radius:50%}
-.orbit:after{inset:-14px;border-color:rgba(37,139,183,.45);border-left-color:transparent;border-right-color:transparent;transform:rotate(55deg)}
-.core{width:145px;height:145px;border-radius:50%;position:relative;z-index:1;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#e5ffff 0,#6ceaff 7%,#159bd1 25%,#06436f 54%,#031626 72%);box-shadow:0 0 24px #38dfff,0 0 75px rgba(0,173,255,.48),inset 0 0 25px #bafaff;animation:breathe 3s ease-in-out infinite}
-.core:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(113,235,255,.8);border-top-color:transparent;border-bottom-color:transparent;animation:orbit 5s linear infinite}
-.core:after{content:"";position:absolute;inset:20px;border-radius:50%;border:1px solid rgba(255,255,255,.55)}
-.core-mark{font-size:36px;font-weight:300;letter-spacing:3px;color:#fff;text-shadow:0 0 15px white}
-.crosshair{position:absolute;width:90%;height:1px;background:linear-gradient(90deg,transparent,#1a7396,transparent);top:50%}
-.crosshair.v{width:1px;height:90%;left:50%;top:5%;background:linear-gradient(transparent,#1a7396,transparent)}
-.core-caption{position:absolute;bottom:27px;text-align:center}
-.core-caption strong{display:block;font-size:12px;letter-spacing:5px;color:#c7f8ff;font-weight:400}
-.core-caption span{font-size:9px;letter-spacing:2px;color:#5798b2;display:block;margin-top:8px}
-.core-tag{position:absolute;font-size:9px;letter-spacing:1px;color:#5caac3}
-.tag-a{top:25px;left:22px}.tag-b{top:25px;right:22px}.tag-c{bottom:75px;left:22px}.tag-d{bottom:75px;right:22px}
-.telemetry{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.tile{border:1px solid rgba(54,179,218,.3);background:rgba(4,21,36,.8);padding:13px}
-.tile label{font-size:9px;letter-spacing:2px;color:#6da9bd}.tile strong{display:block;font-size:18px;font-weight:400;margin-top:9px;color:#d9faff}
-.console{padding:18px;min-height:650px;display:flex;flex-direction:column}
-.console-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #16485e}
-.console-head h2{font-size:11px;letter-spacing:2px;font-weight:400;color:var(--cyan);margin:0}
-.signal{font-size:9px;color:#62ffc5;letter-spacing:1px}
-.conversation{flex:1;min-height:300px;padding:16px 0;overflow:auto;font-size:12px;line-height:1.7;color:#c7eaf3}
-.msg{padding:10px 11px;margin:0 0 12px;border-left:2px solid #1a9ac1;background:rgba(13,55,75,.28)}
-.msg.user{border-color:#8b9aaa;color:#a9c3ce}
-.msg b{display:block;font-size:9px;letter-spacing:2px;color:#64d9f5;margin-bottom:5px}
-.input-area{border-top:1px solid #16485e;padding-top:14px}
-input{width:100%;background:#020d18;border:1px solid #23627c;color:#e4fbff;padding:13px;font-size:12px;outline:none}
-input:focus{border-color:var(--cyan);box-shadow:0 0 12px #0a6688}
-.actions{display:flex;gap:8px;margin-top:9px}
-button{flex:1;border:1px solid #2487a9;background:rgba(5,67,94,.55);color:#c8f7ff;padding:12px 8px;font-size:10px;letter-spacing:1px;cursor:pointer}
-button:hover{background:#0b6385}
-button.primary{background:#08799d;border-color:#59dfff}
-button:disabled{opacity:.5}
-.voice-state{font-size:9px;color:#71aabd;letter-spacing:1px;margin-top:11px}
-footer{text-align:center;color:#477b91;font-size:9px;letter-spacing:2px;padding:0 10px 18px;position:relative;z-index:1}
-@keyframes orbit{to{transform:rotate(360deg)}}
-@keyframes breathe{50%{filter:brightness(1.3);box-shadow:0 0 35px #38dfff,0 0 100px rgba(0,173,255,.6),inset 0 0 35px #bafaff}}
-@media(max-width:1000px){.layout{grid-template-columns:145px minmax(0,1fr)}.console{grid-column:1/-1;min-height:360px}.conversation{min-height:100px}.rail{min-height:600px}}
-@media(max-width:650px){header{height:60px;padding:0 16px}.brand{font-size:15px;letter-spacing:3px}.header-right{font-size:8px;gap:8px}.layout{display:flex;flex-direction:column;padding:14px 12px}.rail{min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px}.rail-title,.rail-bottom{display:none}.navitem{text-align:center;padding:10px 3px;font-size:9px}.stage-head h1{font-size:11px;letter-spacing:2px}.core-frame{min-height:365px}.orbit{width:220px;height:220px}.core{width:115px;height:115px}.core-mark{font-size:29px}.core-frame:before{width:310px}.core-frame:after{width:270px}.telemetry{gap:6px}.tile{padding:10px 7px}.tile label{font-size:8px;letter-spacing:1px}.tile strong{font-size:15px}.console{min-height:390px}.conversation{min-height:170px}}
-</style>
-</head>
+:root{--bg:#04101e;--panel:rgba(7,28,48,.88);--line:#174c68;--cyan:#54eaff;--blue:#168fbd;--muted:#82aabd;--green:#52e7bd;--gold:#e8c36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#0b2942 0,#061526 42%,#020914 100%);color:#d9f7ff;font:13px Arial,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#2a9cc00d 1px,transparent 1px),linear-gradient(90deg,#2a9cc00d 1px,transparent 1px);background-size:34px 34px}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #1c4d67;background:#04101eeF;position:sticky;top:0;z-index:5}.brand{font-size:18px;letter-spacing:5px;color:var(--cyan);font-weight:bold}.brand small{display:block;font-size:8px;letter-spacing:3px;color:#83b6c8;margin-top:4px}.status{color:var(--green);font-size:10px;letter-spacing:1px}.clock{text-align:center;color:var(--cyan);font-size:18px;font-weight:bold}.clock small{display:block;color:#9abac8;font-size:9px;font-weight:normal;margin-bottom:3px}.header-right{display:flex;align-items:center;gap:16px;color:#9abac8;font-size:11px}
+.dashboard{max-width:1600px;margin:auto;padding:14px;display:grid;grid-template-columns:205px minmax(420px,1fr) 300px;gap:12px}.panel{background:linear-gradient(145deg,rgba(8,35,57,.94),rgba(3,17,31,.94));border:1px solid #1a506c;border-radius:8px;box-shadow:0 0 20px #008ec015,inset 0 0 20px #008ec00a}.sidebar{padding:13px;display:flex;flex-direction:column;gap:7px}.section-label{font-size:9px;letter-spacing:2px;color:#70b6ce;margin:4px 0 8px}.nav{padding:10px 9px;color:#a8c7d4;border:1px solid transparent;border-radius:5px;cursor:pointer;font-size:12px}.nav:hover,.nav.active{background:#0c3c58;border-color:#1c7193;color:#e6fbff}.nav b{float:right;color:#65dafa;font-weight:normal}.voicebox{margin-top:auto;padding:12px;border:1px solid #1d607b;border-radius:7px;text-align:center}.wave{height:24px;margin:12px 0;background:repeating-linear-gradient(90deg,#39d9ee 0 2px,transparent 2px 5px);mask-image:linear-gradient(0deg,transparent,#000 30%,#000 70%,transparent);opacity:.8}.mic{width:58px;height:58px;border-radius:50%;border:2px solid #3ddff5;background:radial-gradient(circle,#1ba8d0,#06415e);color:white;font-size:24px;box-shadow:0 0 18px #24dfff80;cursor:pointer}.tiny{font-size:9px;color:#86afc0;line-height:1.7}
+.main{min-width:0}.toprow{display:grid;grid-template-columns:220px minmax(250px,1fr);gap:12px}.coreinfo{padding:13px}.coreinfo h3,.feed h3,.agents h3,.timeline h3,.quick h3,.monitor h3,.memory h3,.providers h3{font-size:10px;letter-spacing:2px;color:#86cce0;font-weight:normal;margin:0 0 12px}.stat{padding:9px;margin:6px 0;background:#09243a;border:1px solid #1c4d68;border-radius:5px;font-size:11px}.stat span{display:block;color:#76aabc;font-size:9px;margin-top:4px}.good{color:var(--green)}.coreview{min-height:286px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse,#0b4161 0,#061b30 48%,#04101d 78%)}.coreview:before,.coreview:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #39cde966;border-radius:50%;transform:scaleY(.42) rotate(25deg);box-shadow:0 0 28px #19b9e622}.coreview:after{width:330px;height:330px;transform:scaleY(.34) rotate(-35deg);border-style:dashed;animation:spin 35s linear infinite}.orb{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d8ffff 0,#67eaff 5%,#178cb9 22%,#063956 58%,#03111e 75%);box-shadow:0 0 30px #37dfff,0 0 90px #008bc966,inset 0 0 30px #c4ffff;position:relative;z-index:1;animation:pulse 3s infinite}.orb:before{content:"";position:absolute;inset:-12px;border:2px solid #5eeaff;border-left-color:transparent;border-right-color:transparent;border-radius:50%;animation:spin 8s linear infinite}.orb strong{font-size:27px;letter-spacing:7px;text-shadow:0 0 15px white}.coretitle{position:absolute;bottom:18px;text-align:center;z-index:2}.coretitle b{display:block;letter-spacing:5px;color:var(--cyan);font-size:14px}.coretitle span{font-size:9px;color:#8bb9cb;letter-spacing:3px}.coretag{position:absolute;top:14px;left:15px;font-size:9px;color:#7bb5c8;letter-spacing:1px}.coretag.right{left:auto;right:15px}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:12px}.agents,.timeline,.quick,.monitor,.memory,.providers,.feed{padding:13px}.agentgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.agent{padding:11px 8px;background:#09243a;border:1px solid #1b506c;border-radius:5px;font-size:10px}.agent strong{display:block;color:#d7f6ff;margin-bottom:5px}.agent span{font-size:9px;color:var(--green)}.timelineitem{display:flex;gap:9px;border-bottom:1px solid #163d52;padding:8px 0;font-size:10px;color:#c8e5ee}.timelineitem time{color:#74b8ce;min-width:42px}.quick button,.actionbtn{width:100%;padding:10px;margin:3px 0;text-align:left;background:#092b43;border:1px solid #1c5b79;color:#c8f5ff;border-radius:5px;cursor:pointer;font-size:10px}.quick button:hover,.actionbtn:hover{background:#0e4c6b}
+.row3{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:12px;margin-top:12px}.meterrow{display:flex;justify-content:space-around;gap:8px}.meter{width:68px;height:68px;border:5px solid #164a63;border-top-color:#42dff3;border-right-color:#42dff3;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:bold}.meter small{display:block;font-size:8px;color:#7daec0;font-weight:normal}.memoryline{height:65px;display:flex;align-items:center;justify-content:space-around;color:#6ee7f6;font-size:10px}.providersgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.provider{padding:8px;background:#09243a;border:1px solid #1b4b65;border-radius:5px;font-size:10px}.provider span{display:block;color:#789eae;font-size:8px;margin-top:4px}.rightcol{display:flex;flex-direction:column;gap:12px}.feeditem{padding:9px;margin:6px 0;background:#09243a;border:1px solid #1a4a62;border-radius:5px;font-size:10px;color:#c9e9f1}.feeditem small{display:block;color:#70abc0;margin-top:4px}.console{display:flex;flex-direction:column;min-height:380px}.consolehead{display:flex;justify-content:space-between;border-bottom:1px solid #1c4d67;padding:13px}.consolehead b{font-size:10px;letter-spacing:2px;color:var(--cyan)}.chat{padding:12px;flex:1;min-height:220px;max-height:420px;overflow:auto}.bubble{padding:9px 10px;margin:0 0 9px;border-left:2px solid #2ac6e8;background:#0a2b42;border-radius:0 5px 5px 0;font-size:11px;line-height:1.5;white-space:pre-wrap}.bubble.user{border-color:#8aa9b8;color:#b9d0da}.bubble b{display:block;font-size:8px;letter-spacing:1px;color:#70d9ed;margin-bottom:4px}.entry{padding:11px;border-top:1px solid #1b4a63}.entry input{width:100%;padding:11px;background:#031321;border:1px solid #24617c;border-radius:4px;color:white;outline:none}.entryactions{display:flex;gap:7px;margin-top:7px}.entry button{flex:1;padding:10px;background:#0b5878;border:1px solid #2b9dc2;color:#e1faff;border-radius:4px;cursor:pointer;font-size:10px}.entry button:disabled{opacity:.5}.bottomtalk{max-width:1600px;margin:0 auto 14px;padding:0 14px}.talk{width:100%;padding:15px;border-radius:8px;background:linear-gradient(90deg,#08253b,#08799a,#08253b);border:1px solid #5ceaff;color:white;letter-spacing:3px;font-weight:bold;box-shadow:0 0 22px #1acbea55;cursor:pointer}.talk small{display:block;font-size:9px;letter-spacing:1px;margin-top:5px;color:#d4faff}
+@keyframes spin{to{transform:scaleY(.42) rotate(385deg)}}@keyframes pulse{50%{filter:brightness(1.25);box-shadow:0 0 45px #37dfff,0 0 110px #008bc988}}
+@media(max-width:1100px){.dashboard{grid-template-columns:175px minmax(0,1fr)}.rightcol{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.feed{grid-column:1}.console{grid-column:2;grid-row:1/3}.row3{grid-template-columns:1fr 1fr}.providers{grid-column:1/-1}}
+@media(max-width:700px){header{padding:0 10px;height:58px}.brand{font-size:14px;letter-spacing:3px}.clock{font-size:14px}.header-right{font-size:9px;gap:5px}.dashboard{display:flex;flex-direction:column;padding:9px}.sidebar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px}.section-label,.voicebox{display:none}.nav{font-size:9px;text-align:center;padding:9px 3px}.toprow{grid-template-columns:1fr}.coreinfo{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.coreinfo h3{grid-column:1/-1}.stat{margin:0;padding:7px;font-size:9px}.coreview{min-height:270px}.orb{width:145px;height:145px}.row2,.row3{grid-template-columns:1fr}.agentgrid{grid-template-columns:repeat(2,1fr)}.rightcol{display:flex}.console{min-height:390px}.chat{max-height:300px}.providersgrid{grid-template-columns:repeat(2,1fr)}}
+</style></head>
 <body>
-<header>
- <div class="brand">J.A.R.V.I.S <span>5.0</span></div>
- <div class="header-right"><span class="online">● SYSTEM ONLINE</span><span id="headerClock">--:--:--</span></div>
-</header>
-<div class="layout">
- <aside class="rail">
-  <div class="rail-title">INTERFACE MODULES</div>
-  <div class="navitem active">◈ &nbsp; CORE</div>
-  <div class="navitem">⌁ &nbsp; TELEMETRY</div>
-  <div class="navitem">⌘ &nbsp; COMMANDS</div>
-  <div class="navitem">◉ &nbsp; VOICE LINK</div>
-  <div class="rail-bottom">NEURAL LINK: READY<br>SECURITY: LOCAL<br>BUILD: 05.0.1</div>
- </aside>
- <main class="stage">
-  <div class="stage-head"><h1>HOLOGRAPHIC INTERFACE</h1><small>ARC SYSTEM / 05</small></div>
-  <section class="core-frame">
-   <div class="crosshair"></div><div class="crosshair v"></div>
-   <span class="core-tag tag-a">ARC REACTOR // ACTIVE</span>
-   <span class="core-tag tag-b">FIELD 01 / STABLE</span>
-   <span class="core-tag tag-c">NEURAL INTERFACE</span>
-   <span class="core-tag tag-d">POWER CELL 98%</span>
-   <div class="orbit"></div>
-   <div class="core"><div class="core-mark">J</div></div>
-   <div class="core-caption"><strong>J.A.R.V.I.S</strong><span>JUST A RATHER VERY INTELLIGENT SYSTEM</span></div>
-  </section>
-  <section class="telemetry">
-   <div class="tile"><label>LOCAL TIME</label><strong id="localTime">--:--</strong></div>
-   <div class="tile"><label>DATE</label><strong id="localDate">--</strong></div>
-   <div class="tile"><label>VOICE LINK</label><strong id="voiceLink">CHECKING</strong></div>
-  </section>
- </main>
- <aside class="console">
-  <div class="console-head"><h2>COMMAND CHANNEL</h2><span class="signal">● STANDBY</span></div>
-  <div class="conversation" id="conversation">
-   <div class="msg"><b>JARVIS / SYSTEM</b>Interface initialized. Voice and command channel standing by. How may I assist?</div>
-  </div>
-  <div class="input-area">
-   <input id="command" type="text" placeholder="Type a command..." autocomplete="off">
-   <div class="actions"><button class="primary" id="sendBtn">SEND COMMAND</button><button id="micBtn">🎙 VOICE</button></div>
-   <div class="voice-state" id="voiceState">VOICE ENGINE INITIALIZING...</div>
-  </div>
- </aside>
+<header><div class="brand">J.A.R.V.I.S 5.0<small>PERSONAL COMMAND CENTER</small></div><div class="clock"><small id="dateTop">--</small><span id="clockTop">--:--:--</span></div><div class="header-right"><span class="status">● SYSTEM ONLINE</span><span>OPERATOR</span></div></header>
+<div class="dashboard">
+<aside class="panel sidebar"><div class="section-label">MAIN INTERFACE</div><div class="nav active">▦ &nbsp; Command Center</div><div class="nav" data-cmd="show core status">◉ &nbsp; AI Core</div><div class="nav" data-cmd="show agents">♧ &nbsp; Agents</div><div class="nav" data-cmd="show tasks">▤ &nbsp; Tasks <b id="taskCount">0</b></div><div class="nav" data-cmd="show date">▦ &nbsp; Calendar</div><div class="nav" data-cmd="show notes">▤ &nbsp; Memory</div><div class="nav" data-cmd="show conversations">▱ &nbsp; Conversations</div><div class="nav" data-cmd="help">♧ &nbsp; Knowledge Base</div><div class="nav" data-cmd="help">⚒ &nbsp; Tools & Skills</div><div class="nav" data-cmd="help">⌘ &nbsp; Workflows</div>
+<div class="voicebox"><div class="section-label">VOICE STATUS</div><div class="wave"></div><div id="voiceStatus" class="tiny">VOICE READY WHEN SUPPORTED</div><button class="mic" id="micSide" aria-label="Start voice">♩</button><div class="tiny">Tap to speak</div></div></aside>
+<main class="main">
+<div class="toprow"><section class="panel coreinfo"><h3>AI CORE OVERVIEW</h3><div class="stat">◉ &nbsp; AI Core <span class="good">● Active — local mode</span></div><div class="stat">▤ &nbsp; Memory <span id="memoryStatus">Local notes enabled</span></div><div class="stat">♬ &nbsp; Voice <span id="voiceOverview">Checking browser...</span></div><div class="stat">♧ &nbsp; Agents <span>Command modules ready</span></div><div class="stat">◇ &nbsp; LLMs <span>Not connected</span></div><div class="stat">▣ &nbsp; System <span class="good">● Online</span></div></section>
+<section class="panel coreview"><span class="coretag">AI CORE // ACTIVE</span><span class="coretag right">FIELD 01 / STABLE</span><div class="orb"><strong>J</strong></div><div class="coretitle"><b>J.A.R.V.I.S</b><span>HOLOGRAPHIC AI CORE · 5.0</span></div></section></div>
+<div class="row2"><section class="panel agents"><h3>ACTIVE AGENTS</h3><div class="agentgrid"><div class="agent"><strong>⌘ Coding Agent</strong><span>● Ready</span></div><div class="agent"><strong>⌕ Research Agent</strong><span>● Browser search</span></div><div class="agent"><strong>▤ Memory Agent</strong><span>● Local notes</span></div><div class="agent"><strong>◎ Browser Agent</strong><span>● Open websites</span></div><div class="agent"><strong>☷ Task Agent</strong><span>● Local tasks</span></div><div class="agent"><strong>◇ System Agent</strong><span>● Basic status</span></div></div></section>
+<section class="panel timeline"><h3>MISSION TIMELINE</h3><div class="timelineitem"><time>NOW</time><span>JARVIS system online</span></div><div class="timelineitem"><time>READY</time><span>Voice command channel</span></div><div class="timelineitem"><time>LOCAL</time><span>Notes and tasks storage</span></div><div class="timelineitem"><time>WAIT</time><span>AI provider connection required</span></div></section></div>
+<div class="row3"><section class="panel monitor"><h3>SYSTEM MONITOR</h3><div class="meterrow"><div class="meter">LIVE<small>Browser</small></div><div class="meter">LOCAL<small>Storage</small></div><div class="meter">READY<small>Commands</small></div></div></section><section class="panel memory"><h3>MEMORY INSIGHTS</h3><div class="memoryline">◇ ── ◇ ── ◇</div><div class="tiny" id="memoryCount">0 saved notes · stored on this device</div><button class="actionbtn" data-action="notes">View Memory</button></section><section class="panel providers"><h3>LLM STATUS · PROVIDERS</h3><div class="providersgrid"><div class="provider">OpenAI<span>Not connected</span></div><div class="provider">Gemini<span>Not connected</span></div><div class="provider">Claude<span>Not connected</span></div><div class="provider">Grok<span>Not connected</span></div><div class="provider">Ollama<span>Not connected</span></div><div class="provider">Custom API<span>Not connected</span></div></div></section></div>
+</main>
+<aside class="rightcol"><section class="panel feed"><h3>LIVE INTELLIGENCE FEED</h3><div class="feeditem">▣ &nbsp; Browser command modules ready<small>STATUS · ONLINE</small></div><div class="feeditem">◇ &nbsp; Local memory available<small>NOTES · THIS DEVICE</small></div><div class="feeditem">♬ &nbsp; Voice support depends on browser<small>VOICE · CHECK PERMISSIONS</small></div><div class="feeditem">⚠ &nbsp; AI provider not connected<small>AI BRAIN · SETUP REQUIRED</small></div><div class="feeditem">▤ &nbsp; Your task list is stored locally<small>TASKS · READY</small></div></section>
+<section class="panel quick"><h3>QUICK COMMANDS</h3><button data-cmd="What time is it?">◷ &nbsp; Tell me the time</button><button data-cmd="open YouTube">▷ &nbsp; Open YouTube</button><button data-cmd="open Google">⌕ &nbsp; Open Google</button><button data-cmd="show tasks">☷ &nbsp; Show my tasks</button><button data-cmd="show notes">▤ &nbsp; Show my memory</button><button data-cmd="help">＋ &nbsp; All commands</button></section>
+<section class="panel console"><div class="consolehead"><b>JARVIS COMMAND CHANNEL</b><span class="status">● READY</span></div><div class="chat" id="chat"><div class="bubble"><b>JARVIS</b>Good day, Boss. Your command center is ready. Say “help” to see what I can do.</div></div><div class="entry"><input id="commandInput" placeholder="Type a command, e.g. add task finish homework"><div class="entryactions"><button id="send">SEND COMMAND</button><button id="mic">🎙 VOICE</button></div><div class="tiny" id="voiceHint">Voice recognition availability depends on your browser.</div></div></section></aside>
 </div>
-<footer>J.A.R.V.I.S 5.0 &nbsp; // &nbsp; PERSONAL HOLOGRAPHIC INTERFACE &nbsp; // &nbsp; LOCAL MODE</footer>
+<div class="bottomtalk"><button class="talk" id="talk">◈ &nbsp; TALK TO JARVIS <small id="talkState">TAP TO SPEAK · “HEY JARVIS”</small></button></div>
 <script>
-const $=id=>document.getElementById(id);
-const conversation=$("conversation");
-function addMessage(who,text,isUser=false){
- const item=document.createElement("div");item.className="msg"+(isUser?" user":"");
- const label=document.createElement("b");label.textContent=who;
- const body=document.createElement("span");body.textContent=text;
- item.append(label,body);conversation.appendChild(item);conversation.scrollTop=conversation.scrollHeight;
-}
-function say(text){
- addMessage("JARVIS / RESPONSE",text);
- if("speechSynthesis" in window){
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";u.rate=.96;u.pitch=.82;
-  const voices=speechSynthesis.getVoices();
-  const v=voices.find(x=>/^en-IN/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));
-  if(v)u.voice=v;speechSynthesis.speak(u);
- }
-}
-function handleCommand(raw){
- const q=raw.toLowerCase().trim();
- if(!q)return;
- addMessage("YOU / COMMAND",raw,true);
- if(q.includes("hello")||q.includes("hey jarvis")||q==="hi"){say("Yes, Boss? Systems are online.");}
- else if(q.includes("who are you")||q.includes("your name")){say("I am JARVIS, your personal browser-based assistant interface.");}
- else if(q.includes("time")){say("The time is "+new Date().toLocaleTimeString());}
- else if(q.includes("date")){say("Today is "+new Date().toLocaleDateString());}
- else if(q.includes("open youtube")){say("Opening YouTube.");window.open("https://www.youtube.com","_blank");}
- else if(q.includes("open google")){say("Opening Google.");window.open("https://www.google.com","_blank");}
- else if(q.includes("open wikipedia")){say("Opening Wikipedia.");window.open("https://www.wikipedia.org","_blank");}
- else if(q.includes("help")){say("You can ask for the time or date, say hello, or ask me to open YouTube, Google, or Wikipedia.");}
- else{say("I received your command, but the connected AI brain is not configured yet. I can currently respond to built-in commands.");}
-}
-function send(){const value=$("command").value.trim();if(!value)return;$("command").value="";handleCommand(value);}
-$("sendBtn").addEventListener("click",send);
-$("command").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
-function updateTime(){
- const now=new Date();$("headerClock").textContent=now.toLocaleTimeString();
- $("localTime").textContent=now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
- $("localDate").textContent=now.toLocaleDateString();
-}
-setInterval(updateTime,1000);updateTime();
-const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(Recognition){
- $("voiceLink").textContent="READY";$("voiceState").textContent="VOICE RECOGNITION AVAILABLE — TAP VOICE TO SPEAK";
- $("micBtn").addEventListener("click",()=>{
-  const rec=new Recognition();rec.lang="en-IN";rec.interimResults=false;rec.maxAlternatives=1;
-  $("voiceState").textContent="LISTENING — SPEAK NOW";
-  $("micBtn").disabled=true;
-  rec.onresult=e=>handleCommand(e.results[0][0].transcript);
-  rec.onerror=e=>{$("voiceState").textContent="MIC ERROR: "+e.error+" — CHECK SITE PERMISSION";};
-  rec.onend=()=>{$("micBtn").disabled=false;if($("voiceState").textContent.startsWith("LISTENING"))$("voiceState").textContent="VOICE LINK READY";};
-  try{rec.start();}catch(e){$("micBtn").disabled=false;$("voiceState").textContent="COULD NOT START — TRY AGAIN";}
- });
-}else{
- $("voiceLink").textContent="UNAVAILABLE";
- $("voiceState").textContent="THIS BROWSER DOES NOT SUPPORT SPEECH RECOGNITION. TRY CHROME.";
- $("micBtn").addEventListener("click",()=>say("Voice recognition is not supported by this browser. Please try Chrome."));
-}
-</script>
-</body>
-</html>
+const el=id=>document.getElementById(id), chat=el("chat");
+const get=(k,d=[])=>{try{return JSON.parse(localStorage.getItem("jarvis_"+k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem("jarvis_"+k,JSON.stringify(v));return true}catch(e){return false}};
+function message(who,text,user=false){const b=document.createElement("div");b.className="bubble"+(user?" user":"");const h=document.createElement("b");h.textContent=who;const s=document.createElement("span");s.textContent=text;b.append(h,s);chat.append(b);chat.scrollTop=chat.scrollHeight}
+function speak(text){message("JARVIS",text);if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-IN";u.rate=.96;u.pitch=.82;const vs=speechSynthesis.getVoices();u.voice=vs.find(v=>/^en-IN/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;speechSynthesis.speak(u)}}
+function updateCounts(){const n=get("notes").length,t=get("tasks").length;el("memoryCount").textContent=n+" saved notes · stored on this device";el("taskCount").textContent=t;el("memoryStatus").textContent=n+" local notes saved"}
+function openSite(name){const sites={youtube:"https://www.youtube.com",google:"https://www.google.com",wikipedia:"https://www.wikipedia.org",gmail:"https://mail.google.com",calendar:"https://calendar.google.com",maps:"https://maps.google.com",spotify:"https://open.spotify.com"};const url=sites[name];if(url){window.open(url,"_blank","noopener");speak("Opening "+name+".")}else{speak("I don't have that website shortcut. Try YouTube, Google, Wikipedia, Gmail, Calendar, Maps, or Spotify.")}}
+function help(){speak("Here are my working commands. Ask for the time or date. Say open YouTube, Google, Wikipedia, Gmail, Calendar, Maps, or Spotify. Say search for followed by a topic. Say weather in followed by a city. Say remember followed by a note, or show notes. Say add task followed by a task, show tasks, or clear completed tasks. You can also say calculate followed by a simple sum. Say stop speaking to silence my voice.")}
+function calculate(q){const m=q.match(/(?:calculate|what is|solve)\s+(-?\d+(?:\.\d+)?)\s*([+*/-])\s*(-?\d+(?:\.\d+)?)/);if(!m)return null;const a=Number(m[1]),b=Number(m[3]);let r=m[2]==="+"?a+b:m[2]==="-"?a-b:m[2]==="*"?a*b:(b===0?null:a/b);return r===null?"Division by zero is not allowed.":String(r)}
+function run(raw){const q=raw.trim(),s=q.toLowerCase();if(!q)return;message("YOU",q,true);
+if(/^(hey jarvis|hello jarvis|hi jarvis|hey boss|hello|hi)$/.test(s)){speak("Yes, Boss?");return}
+if(s==="help"||s.includes("what can you do")||s.includes("commands")){help();return}
+if(s.includes("stop speaking")||s==="be quiet"){if("speechSynthesis"in window)speechSynthesis.cancel();message("JARVIS","Voice output stopped.");return}
+if(s.includes("time")){speak("The time is "+new Date().toLocaleTimeString());return}
+if(s.includes("date")||s.includes("today")){speak("Today is "+new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"}));return}
+const c=calculate(s);if(c!==null){speak("The answer is "+c);return}
+if(s.startsWith("open ")){openSite(s.slice(5).trim());return}
+if(s.startsWith("search for ")||s.startsWith("search ")){const term=q.replace(/^search(?: for)?\s+/i,"");speak("Searching the web for "+term);window.open("https://www.google.com/search?q="+encodeURIComponent(term),"_blank","noopener");return}
+if(s.startsWith("weather in ")){const city=q.slice(11).trim();speak("Opening the weather search for "+city);window.open("https://www.google.com/search?q="+encodeURIComponent("weather in "+city),"_blank","noopener");return}
+if(s.startsWith("remember ")||s.startsWith("save note ")){const note=q.replace(/^(remember|save note)\s+/i,"");if(!note){speak("Tell me what you want me to remember.");return}const a=get("notes");a.push({text:note,at:new Date().toISOString()});put("notes",a);updateCounts();speak("Saved that note on this device.");return}
+if(s==="show notes"||s==="show memory"||s==="view memory"){const a=get("notes");speak(a.length?"Your saved notes are: "+a.map((n,i)=>(i+1)+". "+n.text).join(". "):"Your memory is empty. Say remember followed by a note to save one.");return}
+if(s.startsWith("add task ")||s.startsWith("create task ")){const task=q.replace(/^(add task|create task)\s+/i,"");if(!task){speak("Please tell me the task.");return}const a=get("tasks");a.push({text:task,done:false});put("tasks",a);updateCounts();speak("Task added: "+task);return}
+if(s==="show tasks"||s==="list tasks"){const a=get("tasks");speak(a.length?"Your tasks are: "+a.map((t,i)=>(i+1)+". "+(t.done?"completed: ":"")+t.text).join(". "):"You have no saved tasks.");return}
+if(s.startsWith("complete task ")){const n=Number(s.replace("complete task ",""))-1,a=get("tasks");if(!Number.isInteger(n)||!a[n]){speak("I couldn't find that task number. Say show tasks first.");return}a[n].done=true;put("tasks",a);updateCounts();speak("Task marked complete.");return}
+if(s==="clear completed tasks"){const a=get("tasks").filter(t=>!t.done);put("tasks",a);updateCounts();speak("Completed tasks cleared.");return}
+if(s==="show agents"){speak("Your local command modules are ready: browser shortcuts, research search, local memory, task manager, voice output, and system status. These are browser features, not independent cloud agents.");return}
+if(s==="show core status"){speak("JARVIS interface is online. Local commands and notes are available. A connected AI model and external service integrations are not configured.");return}
+if(s==="show conversations"){speak("The current conversation is shown in the command channel. Long term cloud conversation sync is not configured.");return}
+speak("I heard you, Boss, but that command is not available yet. Say help to hear the commands I can run.");}
+function send(){const v=el("commandInput").value.trim();if(!v)return;el("commandInput").value="";run(v)}
+el("send").onclick=send;el("commandInput").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+document.querySelectorAll("[data-cmd]").forEach(b=>b.addEventListener("click",()=>run(b.dataset.cmd)));
+document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>run("show notes")));
+function clock(){const d=new Date();el("clockTop").textContent=d.toLocaleTimeString();el("dateTop").textContent=d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}clock();setInterval(clock,1000);updateCounts();
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function listen(){if(!SR){speak("Voice recognition is not supported in this browser. Please try Chrome and allow microphone access.");return}const r=new SR();r.lang="en-IN";r.interimResults=false;r.maxAlternatives=1;el("voiceStatus").textContent="LISTENING...";el("voiceHint").textContent="Listening — speak now";el("talkState").textContent="LISTENING...";["mic","micSide","talk"].forEach(id=>el(id).disabled=true);r.onresult=e=>run(e.results[0][0].transcript);r.onerror=e=>{el("voiceStatus").textContent="MIC: "+e.error;el("voiceHint").textContent="Check microphone permission and try again."};r.onend=()=>{["mic","micSide","talk"].forEach(id=>el(id).disabled=false);el("voiceStatus").textContent="VOICE READY WHEN SUPPORTED";el("voiceHint").textContent="Tap Voice to speak another command.";el("talkState").textContent="TAP TO SPEAK · “HEY JARVIS”"};try{r.start()}catch(e){el("voiceStatus").textContent="VOICE COULD NOT START"}}
+["mic","micSide","talk"].forEach(id=>el(id).addEventListener("click",listen));
+el("voiceOverview").textContent=SR?"Recognition supported":"Try Chrome";el("voiceHint").textContent=SR?"Voice recognition detected. Allow microphone access.":"This browser may not support voice recognition; try Chrome.";
+</script></body></html>
